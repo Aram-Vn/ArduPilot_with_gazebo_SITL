@@ -13,10 +13,6 @@ h3{font-size:19px;line-height:1.25;margin:0 0 6px;font-weight:800}
 p{margin:0 0 14px;max-width:66ch}
 svg,img{display:block;width:100%;height:auto}
 header svg{margin:8px calc(-1*max(5vw,16px)) 0;width:calc(100% + 2*max(5vw,16px))}
-nav{background:var(--road);display:flex;gap:4px;padding:0 max(5vw,16px);overflow-x:auto}
-nav a{flex:none;color:#f4f4f0;text-decoration:none;padding:12px 12px;font-weight:600;font-size:15px}
-nav a:hover{text-decoration:underline}
-@media(min-width:900px){nav{position:sticky;top:0;z-index:2}}
 .two{display:grid;gap:clamp(22px,4vw,52px);grid-template-columns:minmax(0,1fr);align-items:start}
 @media(min-width:820px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
@@ -47,12 +43,8 @@ header svg{margin-bottom:-1px}
 @media(min-width:601px){td:first-child code{white-space:nowrap}}
 .lead{font-size:19px}
 .in{max-width:1120px}
-header{padding-top:20px}
+header{padding-top:28px}
 .cmd pre{white-space:pre-wrap;overflow-wrap:anywhere}
-.tabs{display:flex;gap:8px;margin-bottom:26px}
-.tabs a{color:inherit;text-decoration:none;font-weight:800;padding:10px 16px;min-height:44px;border:2px solid currentColor}
-.tabs a[aria-current]{background:var(--road);color:#f4f4f0;border-color:var(--road)}
-nav a[aria-current]{box-shadow:inset 0 -4px #ff5c1a}
 .walk{list-style:none;margin:20px 0 0;padding:0}
 .walk>li{display:grid;gap:18px clamp(24px,4vw,48px);grid-template-columns:minmax(0,1fr);padding:26px 0;border-top:1px solid var(--rule);align-items:start}
 @media(min-width:820px){.walk>li{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
@@ -70,13 +62,12 @@ dialog .scroll{overflow:auto;max-height:calc(94vh - 60px)}dialog svg{min-width:7
 .cheat{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 .cheat p{margin:0 0 4px;font-size:16px}
 .clear{min-height:44px;padding:0 16px;border:1px solid var(--rule);background:none;color:inherit;font:600 15px Overpass,sans-serif;cursor:pointer}
-.tabs{flex-wrap:wrap}
 /* Header drawings: a phone version with larger labels replaces the wide one. */
 .narrow{display:none}
 @media(max-width:700px){.wide{display:none}.narrow{display:block}}
 header svg.fit{width:100%;max-width:1120px;margin:20px auto -1px}
 /* The one main way on. Use .next for other links. */
-.go{display:inline-block;padding:12px 22px;background:var(--ink);color:var(--bg);font-weight:800;text-decoration:none}
+.go{display:inline-block;padding:14px 22px 10px;background:var(--ink);color:var(--bg);font-weight:800;text-decoration:none}
 .go:hover{text-decoration:underline;text-underline-offset:4px}
 .onward{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:24px 0 0;max-width:none}
 .clear{border:0;padding:0;color:var(--soft);text-decoration:underline;text-underline-offset:4px}
@@ -87,4 +78,41 @@ header svg.fit{width:100%;max-width:1120px;margin:20px auto -1px}
 .route>li::before{content:counter(route);font-size:clamp(26px,3.4vw,36px);line-height:1.1;font-weight:800;color:var(--soft)}
 .route p:last-child{margin:0}
 .route svg{grid-column:2;border:1px solid var(--rule)}
-@media(min-width:820px){.route>li{grid-template-columns:44px minmax(0,1fr) minmax(0,440px)}.route svg{grid-column:3}}
+@media(min-width:700px){.route>li{grid-template-columns:44px minmax(0,1fr) 320px;column-gap:24px}.route svg{grid-column:3}}
+/* Menu of all guides, on every page. */
+.top{background:var(--road);color:#f4f4f0;padding:8px max(5vw,16px)}
+.top .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 32px}
+.top a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:800;text-underline-offset:4px}
+.pair{display:flex;align-items:center}
+.pair span{margin-right:10px;color:#c3c9ce}
+.pair a{padding:0 16px;border:2px solid #6b727a;text-decoration:none}
+.pair a+a{border-left:0}
+.pair a:hover{text-decoration:underline}
+.pair a[aria-current]{background:#f4f4f0;color:#1b1e22}
+.home[aria-current]{text-decoration:none}
+.where{margin-left:auto;color:#c3c9ce}
+@media(max-width:600px){.top .in{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:0 8px;font-size:15px}.home[aria-current]{grid-column:1/-1}.where{grid-area:1/2;text-align:right}.pair span{margin-right:7px}.pair a{padding:0 10px}}
+/* Contents: beside the text on wide screens, folded into a bar on small ones. */
+.toc{position:sticky;top:0;z-index:2;background:var(--plane);border-bottom:1px solid var(--rule)}
+.toc summary{min-height:52px;padding:13px max(5vw,16px);font-weight:800;cursor:pointer}
+.toc nav{position:absolute;inset:100% 0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:4px max(5vw - 12px,4px) 18px;max-height:calc(100dvh - 53px);overflow:auto;background:var(--plane);border-bottom:1px solid var(--rule)}
+.toc p{margin:0;padding:0 12px 6px;font-size:15px;font-weight:600;color:var(--soft)}
+.toc a{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 12px;color:inherit;font-weight:600;line-height:1.25;text-decoration:none}
+.toc a span{width:14px}
+.toc a:hover{text-decoration:underline}
+.toc a[aria-current]{background:var(--road);color:#f4f4f0}
+@media(min-width:1000px){
+.page{display:grid;grid-template-columns:204px minmax(0,1fr);gap:0 40px;padding:0 max(5vw,calc((100% - 1120px)/2))}
+.page .band{padding-inline:0;background:none}
+.page .band+.band{border-top:1px solid var(--rule)}
+.toc{align-self:start;max-height:100vh;overflow:auto;padding:clamp(32px,5vw,60px) 0 24px;background:none;border:0}
+.page .walk>li{gap:18px 32px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.toc[open] summary{display:none}
+.toc nav{position:static;display:block;max-height:none;padding:0;background:none;border:0}
+.toc div+div{margin-top:24px}
+.toc a{min-height:38px}
+}
+td:nth-child(3):last-child code,.two td:nth-child(3){white-space:nowrap}
+/* One drawing per stick, so the labels stay readable on a phone. */
+.sticks{display:grid;gap:20px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.sticks figcaption{margin:0 0 8px;font-size:19px;font-weight:800;color:inherit}

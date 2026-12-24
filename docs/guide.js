@@ -33,18 +33,33 @@
   dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
   for (const b of document.querySelectorAll('.shot button')) b.onclick = () => {
     dlg.querySelector('p').textContent = b.parentNode.querySelector('figcaption').textContent;
-    dlg.querySelector('.scroll').replaceChildren(b.querySelector('svg').cloneNode(true));
+    const svg = b.querySelector('svg').cloneNode(true), shot = svg.querySelector('image');
+    // Some pictures are cropped on the page. Enlarged, they show the whole window.
+    svg.setAttribute('viewBox', `0 0 ${shot.getAttribute('width')} ${shot.getAttribute('height')}`);
+    dlg.querySelector('.scroll').replaceChildren(svg);
     dlg.showModal();
   };
 
-  // Mark the section being read in the menu.
-  const links = [...document.querySelectorAll('nav a')];
-  const seen = new IntersectionObserver(es => {
-    for (const e of es) if (e.isIntersecting) for (const a of links) {
-      const on = a.hash === '#' + e.target.id;
-      if (on) { a.setAttribute('aria-current', 'true'); const n = a.parentNode; n.scrollLeft = a.offsetLeft - n.clientWidth / 2; }
-      else a.removeAttribute('aria-current');
-    }
-  }, { rootMargin: '-30% 0px -65% 0px' });
-  document.querySelectorAll('section[id]').forEach(s => seen.observe(s));
+  // Contents: always open beside the text, folded on small screens.
+  const toc = document.querySelector('.toc');
+  if (toc) {
+    const wide = matchMedia('(min-width:1000px)');
+    const fit = () => { toc.open = wide.matches; };
+    fit(); wide.onchange = fit;
+    document.addEventListener('click', e => { if (!wide.matches && (e.target.closest('.toc a') || !toc.contains(e.target))) toc.open = false; });
+
+    // Mark the section being read. Short last sections never reach the top, so at
+    // the end of the page take the one that was asked for, or the last one.
+    const links = [...toc.querySelectorAll('a')], parts = links.map(a => document.querySelector(a.hash));
+    const mark = () => {
+      let n = Math.max(0, parts.findLastIndex(p => p.getBoundingClientRect().top < innerHeight * .35));
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
+        const asked = links.findIndex(a => a.hash === location.hash);
+        n = asked >= n ? asked : parts.length - 1;
+      }
+      links.forEach((a, i) => i === n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    };
+    mark();
+    for (const e of ['scroll', 'resize', 'hashchange']) addEventListener(e, mark, { passive: true });
+  }
 }
