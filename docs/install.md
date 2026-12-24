@@ -1,0 +1,231 @@
+# Install details
+
+[Back to the README](../README.md)
+
+- [Requirements](#requirements)
+- [Install with the script](#install-with-the-script)
+- [Install by hand](#install-by-hand)
+- [Run Gazebo on an NVIDIA card](#run-gazebo-on-an-nvidia-card)
+- [Update](#update)
+- [Troubleshooting](#troubleshooting)
+- [Uninstall](#uninstall)
+
+## Requirements
+
+| | |
+|---|---|
+| System | Ubuntu 24.04 or 22.04 |
+| Disk | About 10 GB free |
+| Memory | 8 GB or more recommended |
+| Graphics | OpenGL support. A virtual machine needs 3D acceleration turned on |
+| Access | `sudo` rights and an internet connection |
+
+Gazebo Harmonic has no packages for other Ubuntu releases. It also cannot be installed next to the old Gazebo Classic (`gazebo11`) without [extra steps](https://gazebosim.org/docs/harmonic/install_gz11_side_by_side).
+
+## Install with the script
+
+Run it as your normal user, not with `sudo`. It asks for your password when it needs it.
+
+```bash
+cd ~/Ardu_dev/ArduPilot_with_gazebo_SITL
+./scripts/install_and_setup.sh
+```
+
+What it does:
+
+1. Downloads ArduPilot and the `ardupilot_gazebo` plugin into `~/Ardu_dev`
+2. Installs ArduPilot's build tools, Gazebo Harmonic and the plugin's libraries
+3. Builds ArduCopter, ArduPlane and the plugin
+4. Adds the sample mission and a real-time plane world for the guides
+5. Writes `sitl_env.sh` and loads it from `~/.bashrc` and `~/.zshrc`
+6. Checks that every part is in place
+
+If it stops halfway, fix the problem and run it again. Existing downloads are reused and never updated or overwritten.
+
+### What changes on your system
+
+ArduPilot's own installer, which the script calls:
+
+- **removes `modemmanager` and `brltty`**, because they interfere with USB flight controllers. Do not use the script as it is if you rely on a mobile modem or a braille display
+- adds you to the `dialout` group
+- adds lines to `~/.profile`
+
+The script itself adds the Gazebo package source and one marked block to `~/.bashrc` and `~/.zshrc`.
+
+### Options
+
+| Option | Meaning |
+|---|---|
+| `-d`, `--dir DIR` | Install somewhere other than `~/Ardu_dev`. The path cannot contain spaces |
+| `-j`, `--jobs N` | Number of parallel build jobs. Use a low number if the computer runs out of memory |
+| `-y`, `--yes` | Do not ask for confirmation |
+| `--skip-packages` | Skip everything that needs `sudo`, when the packages are already installed |
+| `--no-shell-config` | Leave `~/.bashrc` and `~/.zshrc` alone. Then run `source ~/Ardu_dev/sitl_env.sh` in each new terminal |
+
+### Folders after installing
+
+```text
+~/Ardu_dev/
+├── ardupilot/                    autopilot source code
+├── ardupilot_gazebo/             Gazebo plugin, drone models and worlds
+├── flights/                      start the copter here; holds settings and logs
+├── flights-plane/                the same for the plane
+├── sitl_env.sh                   terminal setup, written by the script
+└── ArduPilot_with_gazebo_SITL/   this repository
+~/venv-ardupilot/                 Python tools such as MAVProxy (not on Ubuntu 22.04)
+```
+
+## Install by hand
+
+These are the same steps as the script. Skip this section if you used it.
+
+**1. Get the source code**
+
+```bash
+sudo apt-get update
+sudo apt-get install -y git curl gnupg lsb-release
+mkdir -p ~/Ardu_dev/flights ~/Ardu_dev/flights-plane
+cd ~/Ardu_dev
+git clone --recurse-submodules https://github.com/ArduPilot/ardupilot.git
+git clone https://github.com/ArduPilot/ardupilot_gazebo.git
+```
+
+**2. Install ArduPilot's build tools**
+
+Read [what changes on your system](#what-changes-on-your-system) first. `DO_AP_STM_ENV=0` skips the STM32 compiler, which is only needed to build firmware for real flight controllers.
+
+```bash
+cd ~/Ardu_dev/ardupilot
+DO_AP_STM_ENV=0 Tools/environment_install/install-prereqs-ubuntu.sh -y
+```
+
+**3. Install Gazebo Harmonic**
+
+```bash
+sudo curl -fsSL https://packages.osrfoundation.org/gazebo.gpg --output /usr/share/keyrings/pkgs-osrf-archive-keyring.gpg
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/pkgs-osrf-archive-keyring.gpg] https://packages.osrfoundation.org/gazebo/ubuntu-stable $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/gazebo-stable.list > /dev/null
+sudo apt-get update
+sudo apt-get install -y gz-harmonic
+```
+
+**4. Install the plugin's libraries**
+
+```bash
+sudo apt-get install -y cmake libgz-sim8-dev rapidjson-dev libopencv-dev \
+  libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev \
+  gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav gstreamer1.0-gl
+```
+
+**5. Set up your terminal**
+
+Add these lines to the end of `~/.bashrc`, or `~/.zshrc` if you use zsh, then open a new terminal.
+
+```bash
+[ -f ~/venv-ardupilot/bin/activate ] && . ~/venv-ardupilot/bin/activate
+export PATH=$PATH:$HOME/Ardu_dev/ardupilot/Tools/autotest:$HOME/.local/bin
+export GZ_VERSION=harmonic
+export GZ_SIM_SYSTEM_PLUGIN_PATH=$HOME/Ardu_dev/ardupilot_gazebo/build:$GZ_SIM_SYSTEM_PLUGIN_PATH
+export GZ_SIM_RESOURCE_PATH=$HOME/Ardu_dev/ardupilot_gazebo/models:$HOME/Ardu_dev/ardupilot_gazebo/worlds:$GZ_SIM_RESOURCE_PATH
+```
+
+**6. Build**
+
+```bash
+cd ~/Ardu_dev/ardupilot
+./waf configure --board sitl
+./waf copter
+./waf plane
+
+cd ~/Ardu_dev/ardupilot_gazebo
+cmake -S . -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo
+cmake --build build -j4
+```
+
+**7. Add the files used by the guides**
+
+The plugin's plane world has no speed limit and runs several times too fast to fly by hand. The second command makes a copy that runs in real time.
+
+```bash
+cp ~/Ardu_dev/ArduPilot_with_gazebo_SITL/missions/square.waypoints ~/Ardu_dev/flights/
+sed 's|<real_time_factor>[^<]*<|<real_time_factor>1.0<|' ~/Ardu_dev/ardupilot_gazebo/worlds/zephyr_runway.sdf > ~/Ardu_dev/flights-plane/zephyr_realtime.sdf
+```
+
+## Run Gazebo on an NVIDIA card
+
+For laptops with an NVIDIA card next to the built-in graphics. The script sets up `gz-nvidia` if it finds an NVIDIA driver. Use it in place of `gz`:
+
+```bash
+gz-nvidia sim -v4 -r iris_runway.sdf
+```
+
+`gz-nvidia` is only a shortcut. The long version does the same and works without it:
+
+```bash
+__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia gz sim -v4 -r iris_runway.sdf
+```
+
+| Part | Meaning |
+|---|---|
+| `__NV_PRIME_RENDER_OFFLOAD=1` | Draw this program on the NVIDIA card instead of the built-in graphics |
+| `__GLX_VENDOR_LIBRARY_NAME=nvidia` | Use NVIDIA's OpenGL driver for it |
+| `gz sim -v4 -r iris_runway.sdf` | The normal Gazebo command |
+
+Both settings apply to this one command only. To check that it worked, run `nvidia-smi` while Gazebo is open: `gz sim` should be in the list of processes.
+
+If you installed by hand, add the shortcut to `~/.bashrc` or `~/.zshrc` yourself, then open a new terminal:
+
+```bash
+alias gz-nvidia='__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia gz'
+```
+
+## Update
+
+ArduPilot:
+
+```bash
+cd ~/Ardu_dev/ardupilot
+git pull
+git submodule update --init --recursive
+./waf configure --board sitl
+./waf copter
+./waf plane
+```
+
+Plugin:
+
+```bash
+cd ~/Ardu_dev/ardupilot_gazebo
+git pull
+cmake --build build -j4
+```
+
+## Troubleshooting
+
+| Problem | What to do |
+|---|---|
+| `sim_vehicle.py: command not found`, or "you need to install empy" | The terminal is not set up. Open a new one, or run `source ~/Ardu_dev/sitl_env.sh` |
+| `gz-nvidia: command not found` | You have no NVIDIA driver, or the terminal is not set up. Use `gz` instead |
+| Gazebo cannot find `iris_runway.sdf` | The terminal is not set up. `echo $GZ_SIM_RESOURCE_PATH` should print the `models` and `worlds` folders |
+| Gazebo cannot find `zephyr_realtime.sdf` | Run `cd ~/Ardu_dev/flights-plane` first. The file is in that folder |
+| Gazebo opens but the drone never reacts | Check that `echo $GZ_SIM_SYSTEM_PLUGIN_PATH` includes `ardupilot_gazebo/build` and that `libArduPilotPlugin.so` is in that folder |
+| Terminal 2 is stuck on "Waiting for heartbeat" | Gazebo is not running or is paused. Press play at its bottom left, or restart both with Gazebo first |
+| "Address already in use" | An old copy is still running. Find it with `pgrep -af 'gz sim\|arducopter\|arduplane\|mavproxy'` and stop it with `Ctrl+C` in its terminal |
+| Arming is refused with messages such as "Accels inconsistent" or "GPS 1: Bad fix" | Normal for the first 20 to 30 seconds. Wait for `pre-arm good` and try again |
+| The build is killed or the computer freezes | It ran out of memory. Run the script again with `--jobs 2` |
+| Gazebo is slow or the window is black | Update the graphics driver. On a laptop with two graphics chips use `gz-nvidia`. In a virtual machine, turn on 3D acceleration |
+| Settings are a mess | Start ArduPilot once with `-w` added to reset them all |
+
+The illustrated guides have more help for problems while flying.
+
+## Uninstall
+
+1. Delete the block between `# >>> ArduPilot Gazebo SITL >>>` and `# <<< ArduPilot Gazebo SITL <<<` in `~/.bashrc` and `~/.zshrc`, and the ArduPilot lines in `~/.profile`.
+2. Delete `ardupilot`, `ardupilot_gazebo` and `sitl_env.sh` in `~/Ardu_dev`, and `~/venv-ardupilot`. Keep `flights` and `flights-plane` if you want your logs.
+3. Remove Gazebo with `sudo apt remove gz-harmonic && sudo apt autoremove`. Read the list of packages before you agree.
+
+## Links
+
+- [ArduPilot SITL documentation](https://ardupilot.org/dev/docs/sitl-simulator-software-in-the-loop.html)
+- [ardupilot_gazebo plugin](https://github.com/ArduPilot/ardupilot_gazebo)
+- [Gazebo Harmonic documentation](https://gazebosim.org/docs/harmonic)
+- [MAVProxy documentation](https://ardupilot.org/mavproxy/)

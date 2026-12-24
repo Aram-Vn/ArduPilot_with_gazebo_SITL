@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drone flying guide</title>
+<meta name="claude:search" content="An illustrated guide to flying a simulated ArduPilot quadcopter in Gazebo. Real screenshots with arrows show where to type and what to look for, with tickable steps and copyable commands. Covers first flight, movement, sticks, modes, missions, fences, failures and fixes. Also a SITL tutorial or cheat sheet.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../guide.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#ff5c1a"/></marker>
+<g id="side"><ellipse cx="-31" cy="-13" rx="19" ry="2.6" fill="#1b1e22" opacity=".55"/><ellipse cx="31" cy="-13" rx="19" ry="2.6" fill="#1b1e22" opacity=".55"/><path d="M-31-12v7M31-12v7" stroke="#1b1e22" stroke-width="4"/><path d="M-34-5Q0-9 34-5v4Q0 2-34-1z" fill="#2c2f34"/><path d="M-14-6Q0-17 14-6v8h-28z" fill="#3d434a"/><path d="M-11-7Q0-14 11-7" fill="none" stroke="#8c969e" stroke-width="1.6"/><path d="M-12 2-18 15M12 2 18 15M-24 15h12M12 15h12" stroke="#1b1e22" stroke-width="2.6" fill="none"/><circle cx="0" cy="5" r="3.6" fill="#ff5c1a"/></g>
+<g id="top"><path d="M-22-22 22 22M22-22-22 22" stroke="#2c2f34" stroke-width="6"/><g fill="#8c969e" fill-opacity=".45" stroke="#2c2f34" stroke-width="2"><circle cx="-22" cy="-22" r="14"/><circle cx="22" cy="-22" r="14"/><circle cx="-22" cy="22" r="14"/><circle cx="22" cy="22" r="14"/></g><rect x="-10" y="-13" width="20" height="26" rx="6" fill="#2c2f34"/><path d="M0-30 7-17H-7z" fill="#ff5c1a"/></g>
+</defs></svg>
+<header><div class="in"><div class="tabs"><a href="../index.html">All guides</a><a href="../copter/index.html">Copter: run</a><a href="../copter/flying.html" aria-current="page">Copter: fly</a><a href="../plane/index.html">Plane</a></div><h1>Fly your simulated drone</h1><p class="lead">Arm, take off, go somewhere, come home. Simulator not running yet? <a class="next" href="index.html">Start it first</a>.</p></div>
+<svg viewBox="0 0 1200 430" role="img" aria-label="A flight in four moves: arm on the runway, take off to 10 metres, fly forward, return home and land.">
+<path d="M0 285Q180 235 380 270T800 255T1200 272V320H0z" fill="var(--grass)" opacity=".55"/>
+<rect y="305" width="1200" height="125" fill="var(--grass)"/>
+<path d="M60 325H1140L1200 415V430H0V415z" fill="var(--road)"/>
+<path d="M75 332H1125M10 413H1190" stroke="var(--mark)" stroke-width="3"/>
+<path d="M330 372H1000" stroke="var(--mark)" stroke-width="7" stroke-dasharray="54 34"/>
+<g fill="var(--mark)"><path d="M88 344h60l-4 6H84zM78 358h64l-4 6H74zM68 374h68l-5 7H63zM57 391h73l-5 7H52z"/></g>
+<path d="M1080 330V215" stroke="#e9ecee" stroke-width="5"/><path d="M1080 216 1012 226v15l68 5z" fill="#ff5c1a"/><path d="M1062 219v26M1040 222v22" stroke="#fff" stroke-width="8"/>
+<ellipse cx="215" cy="362" rx="62" ry="19" fill="#f4f4f0"/><ellipse cx="215" cy="371" rx="40" ry="5" fill="#000" opacity=".35"/><ellipse cx="860" cy="371" rx="34" ry="5" fill="#000" opacity=".25"/>
+<g fill="none" stroke="#ff5c1a" stroke-width="5"><path d="M215 325V165" marker-end="url(#ah)"/><path d="M275 122H790" marker-end="url(#ah)"/><path d="M838 82C720 22 380 18 252 88" stroke-dasharray="12 9" marker-end="url(#ah)"/></g>
+<use href="#side" transform="translate(215 352) scale(1.15)"/><use href="#side" transform="translate(215 128) scale(1.15)"/><use href="#side" transform="translate(860 122) scale(1.5)"/>
+<g fill="var(--skyink)" font-size="21"><text x="238" y="252" class="mono">takeoff 10</text><text x="410" y="152" class="mono">guided forward 30</text><text x="500" y="66" class="mono">mode rtl</text></g>
+<text x="292" y="356" font-size="21" fill="#f4f4f0" class="mono">arm throttle</text>
+</svg>
+</header>
+<nav aria-label="On this page"><a href="#first">First flight</a><a href="#windows">Windows</a><a href="#cheat">Commands</a><a href="#move">Move it</a><a href="#sticks">Sticks</a><a href="#modes">Modes</a><a href="#map">Map</a><a href="#missions">Missions</a><a href="#tune">Settings, fence</a><a href="#fail">Failures</a><a href="#stuck">When stuck</a></nav>
+<section class="band" id="first"><div class="in"><h2>Your first flight</h2>
+<p>Type each command in <b>Terminal 2</b>, the one where you ran <code>sim_vehicle.py</code>. Press Enter after each. Tick a step when it is done. Click any picture to enlarge it.</p>
+<ol class="walk"><li><div><label class="done"><input type="checkbox" id="fly-ready"><h3>Wait until it is ready</h3></label><p>Look in the Console for <code>pre-arm good</code>. It takes about 20 to 30 seconds after starting.</p><p>Arming earlier is refused with "waiting for home".</p></div><figure class="shot"><button type="button" aria-label="Enlarge: Console with GPS, motor state and the pre-arm good message marked"><svg viewBox="0 0 800 337" role="img" aria-label="Console with GPS, motor state and the pre-arm good message marked"><image href="shot-console-ready.jpg" width="800" height="337"/><rect x="0" y="264" width="96" height="20" rx="5" fill="none" stroke="#ff5c1a" stroke-width="3.1"/><path d="M221 290L101 279" stroke="#ff5c1a" stroke-width="4.0" marker-end="url(#ah)"/><rect x="158" y="63" width="98" height="18" rx="5" fill="none" stroke="#ff5c1a" stroke-width="3.1"/><path d="M526 144L261 84" stroke="#ff5c1a" stroke-width="4.0" marker-end="url(#ah)"/><rect x="104" y="63" width="40" height="18" rx="5" fill="none" stroke="#ff5c1a" stroke-width="3.1"/><path d="M566 212L149 80" stroke="#ff5c1a" stroke-width="4.0" marker-end="url(#ah)"/><rect x="221" y="277" width="218" height="47" rx="9" fill="#ff5c1a"/><text x="330" y="310" font-size="28" text-anchor="middle" fill="#1b1206">Wait for this</text><rect x="526" y="142" width="188" height="47" rx="9" fill="#ff5c1a"/><text x="620" y="175" font-size="28" text-anchor="middle" fill="#1b1206">GPS working</text><rect x="517" y="212" width="247" height="47" rx="9" fill="#ff5c1a"/><text x="640" y="245" font-size="28" text-anchor="middle" fill="#1b1206">Red: motors off</text></svg></button><figcaption>The Console when the drone is ready.</figcaption></figure></li><li><div><label class="done"><input type="checkbox" id="fly-prompt"><h3>Find where to type</h3></label><p>Click in Terminal 2 and press Enter. You should see <code>STABILIZE&gt;</code>.</p></div><figure class="shot"><button type="button" aria-label="Enlarge: The MAVProxy prompt in Terminal 2"><svg viewBox="0 0 868 154" role="img" aria-label="The MAVProxy prompt in Terminal 2"><image href="shot-prompt.jpg" width="868" height="154"/><rect x="2" y="121" width="172" height="32" rx="5" fill="none" stroke="#ff5c1a" stroke-width="3.3"/><path d="M334 130L179 135" stroke="#ff5c1a" stroke-width="4.3" marker-end="url(#ah)"/><rect x="334" y="103" width="173" height="51" rx="10" fill="#ff5c1a"/><text x="420" y="138" font-size="30" text-anchor="middle" fill="#1b1206">Type here</text></svg></button><figcaption>Terminal 2 when it is ready. The word before the &gt; is the flight mode.</figcaption></figure></li><li><div><label class="done"><input type="checkbox" id="fly-wrong"><h3>Ignore the black window</h3></label><p>It looks like a terminal, but it is the autopilot itself and takes no commands.</p></div><figure class="shot"><button type="button" aria-label="Enlarge: The black ArduCopter window, which does not take commands"><svg viewBox="0 0 804 244" role="img" aria-label="The black ArduCopter window, which does not take commands"><image href="shot-wrong.jpg" width="804" height="244"/><rect x="3" y="3" width="440" height="206" rx="5" fill="none" stroke="#ff5c1a" stroke-width="3.1"/><path d="M567 109L448 108" stroke="#ff5c1a" stroke-width="4.0" marker-end="url(#ah)"/><rect x="567" y="86" width="145" height="47" rx="9" fill="#ff5c1a"/><text x="640" y="120" font-size="28" text-anchor="middle" fill="#1b1206">Not here</text></svg></button><figcaption>The black window titled ArduCopter. Minimise it, but do not close it.</figcaption></figure></li><li><div><label class="done"><input type="checkbox" id="fly-go"><h3>Arm and take off</h3></label><p><b>1.</b> Hand control to your commands</p><div class="cmd"><pre>mode guided</pre></div><p><b>2.</b> Start the motors</p><div class="cmd"><pre>arm throttle</pre></div><p><b>3.</b> Within 10 seconds, climb to 10 metres</p><div class="cmd"><pre>takeoff 10</pre></div><p>The prompt can be one line behind. Press Enter to refresh it.</p></div><figure class="shot"><button type="button" aria-label="Enlarge: Terminal 2 with mode guided, arm throttle and takeoff 10 typed"><svg viewBox="0 0 868 224" role="img" aria-label="Terminal 2 with mode guided, arm throttle and takeoff 10 typed"><image href="shot-commands.jpg" width="868" height="224"/><rect x="150" y="69" width="164" height="30" rx="5" fill="none" stroke="#ff5c1a" stroke-width="3.3"/><path d="M407 56L319 70" stroke="#ff5c1a" stroke-width="4.3" marker-end="url(#ah)"/><rect x="150" y="100" width="176" height="30" rx="5" fill="none" stroke="#ff5c1a" stroke-width="3.3"/><path d="M477 115L331 115" stroke="#ff5c1a" stroke-width="4.3" marker-end="url(#ah)"/><rect x="222" y="131" width="176" height="30" rx="5" fill="none" stroke="#ff5c1a" stroke-width="3.3"/><path d="M537 146L403 146" stroke="#ff5c1a" stroke-width="4.3" marker-end="url(#ah)"/><rect x="108" y="163" width="376" height="30" rx="5" fill="none" stroke="#ff5c1a" stroke-width="3.3"/><path d="M644 188L489 183" stroke="#ff5c1a" stroke-width="4.3" marker-end="url(#ah)"/><rect x="407" y="27" width="46" height="51" rx="10" fill="#ff5c1a"/><text x="430" y="62" font-size="30" text-anchor="middle" fill="#1b1206">1</text><rect x="477" y="90" width="46" height="51" rx="10" fill="#ff5c1a"/><text x="500" y="125" font-size="30" text-anchor="middle" fill="#1b1206">2</text><rect x="537" y="121" width="46" height="51" rx="10" fill="#ff5c1a"/><text x="560" y="156" font-size="30" text-anchor="middle" fill="#1b1206">3</text><rect x="644" y="165" width="173" height="51" rx="10" fill="#ff5c1a"/><text x="730" y="200" font-size="30" text-anchor="middle" fill="#1b1206">Its reply</text></svg></button><figcaption>The same three commands in a real session.</figcaption></figure></li><li><div><label class="done"><input type="checkbox" id="fly-watch"><h3>Watch it climb</h3></label><p>If it is too small to see, right-click <code>iris_with_gimbal</code> in the Entity Tree on the right and choose <b>Follow</b>.</p></div><figure class="shot"><button type="button" aria-label="Enlarge: Gazebo with the drone hovering above the runway"><svg viewBox="0 0 862 680" role="img" aria-label="Gazebo with the drone hovering above the runway"><image href="shot-hover.jpg" width="862" height="680"/><rect x="388" y="452" width="86" height="50" rx="5" fill="none" stroke="#ff5c1a" stroke-width="3.3"/><path d="M571 405L479 452" stroke="#ff5c1a" stroke-width="4.3" marker-end="url(#ah)"/><rect x="526" y="355" width="187" height="51" rx="10" fill="#ff5c1a"/><text x="620" y="390" font-size="30" text-anchor="middle" fill="#1b1206">In the air</text></svg></button><figcaption>Hovering at 10 m, with the camera set to follow it.</figcaption></figure></li><li><div><label class="done"><input type="checkbox" id="fly-check"><h3>Check the height</h3></label><p><b>Alt</b> in the Console rises to 10m and stays there. The mode at the top left now says GUIDED.</p></div><figure class="shot"><button type="button" aria-label="Enlarge: Console during flight with altitude and the armed message marked"><svg viewBox="0 0 800 337" role="img" aria-label="Console during flight with altitude and the armed message marked"><image href="shot-console-fly.jpg" width="800" height="337"/><rect x="98" y="99" width="62" height="18" rx="5" fill="none" stroke="#ff5c1a" stroke-width="3.1"/><path d="M502 170L165 114" stroke="#ff5c1a" stroke-width="4.0" marker-end="url(#ah)"/><rect x="0" y="228" width="54" height="18" rx="5" fill="none" stroke="#ff5c1a" stroke-width="3.1"/><path d="M451 247L59 238" stroke="#ff5c1a" stroke-width="4.0" marker-end="url(#ah)"/><rect x="502" y="157" width="115" height="47" rx="9" fill="#ff5c1a"/><text x="560" y="190" font-size="28" text-anchor="middle" fill="#1b1206">Height</text><rect x="451" y="227" width="218" height="47" rx="9" fill="#ff5c1a"/><text x="560" y="260" font-size="28" text-anchor="middle" fill="#1b1206">Motors are on</text></svg></button><figcaption>The Console a few seconds after takeoff.</figcaption></figure></li><li><div><label class="done"><input type="checkbox" id="fly-home"><h3>Come home</h3></label><p>It returns above the take-off point, lands and stops the motors.</p><div class="cmd"><pre>mode rtl</pre></div><p>To land right where it is instead:</p><div class="cmd"><pre>mode land</pre></div></div></li></ol></div></section>
+<section class="band plane" id="windows"><div class="in"><h2>Know your windows</h2><p>Watch Gazebo, read the Console, click the Map, and type only in Terminal 2.</p><div class="two"><figure class="shot"><button type="button" aria-label="Enlarge: Gazebo window with the drone, pause button, speed and entity tree marked"><svg viewBox="0 0 1280 800" role="img" aria-label="Gazebo window with the drone, pause button, speed and entity tree marked"><image href="shot-gazebo.jpg" width="1280" height="800"/><rect x="398" y="522" width="68" height="48" rx="5" fill="none" stroke="#ff5c1a" stroke-width="4.9"/><path d="M282 478L393 528" stroke="#ff5c1a" stroke-width="6.4" marker-end="url(#ah)"/><rect x="866" y="562" width="398" height="30" rx="5" fill="none" stroke="#ff5c1a" stroke-width="4.9"/><path d="M1034 662L1058 597" stroke="#ff5c1a" stroke-width="6.4" marker-end="url(#ah)"/><rect x="3" y="731" width="44" height="44" rx="5" fill="none" stroke="#ff5c1a" stroke-width="4.9"/><path d="M125 678L52 733" stroke="#ff5c1a" stroke-width="6.4" marker-end="url(#ah)"/><rect x="760" y="766" width="72" height="30" rx="5" fill="none" stroke="#ff5c1a" stroke-width="4.9"/><path d="M681 727L755 762" stroke="#ff5c1a" stroke-width="6.4" marker-end="url(#ah)"/><rect x="61" y="402" width="278" height="75" rx="15" fill="#ff5c1a"/><text x="200" y="455" font-size="44" text-anchor="middle" fill="#1b1206">Your drone</text><rect x="776" y="662" width="489" height="75" rx="15" fill="#ff5c1a"/><text x="1020" y="715" font-size="44" text-anchor="middle" fill="#1b1206">Right-click, Follow</text><rect x="1" y="602" width="348" height="75" rx="15" fill="#ff5c1a"/><text x="175" y="655" font-size="44" text-anchor="middle" fill="#1b1206">Pause or play</text><rect x="519" y="652" width="161" height="75" rx="15" fill="#ff5c1a"/><text x="600" y="705" font-size="44" text-anchor="middle" fill="#1b1206">Speed</text></svg></button><figcaption>Gazebo with the drone waiting on the runway.</figcaption></figure><div><h3>Move the camera</h3><table><tbody><tr><td>Zoom</td><td>Scroll</td></tr><tr><td>Slide</td><td>Drag with the left button</td></tr><tr><td>Orbit</td><td>Drag with the middle button</td></tr><tr><td>Track the drone</td><td>Right-click <code>iris_with_gimbal</code>, then Follow</td></tr></tbody></table><p style="margin-top:14px">"Speed" at the bottom right should be near 100% while flying. It is lower while everything loads.</p></div></div></div></section>
+<section class="band" id="cheat"><div class="in"><h2>Commands at a glance</h2><div class="cheat"><div><h3>Fly</h3><p>Take control</p><div class="cmd"><pre>mode guided</pre></div><p>Start motors</p><div class="cmd"><pre>arm throttle</pre></div><p>Climb to 10 m</p><div class="cmd"><pre>takeoff 10</pre></div></div><div><h3>Move</h3><p>Forward 10 m</p><div class="cmd"><pre>guided forward 10</pre></div><p>Up 5 m</p><div class="cmd"><pre>position 0 0 -5</pre></div><p>Face east</p><div class="cmd"><pre>setyaw 90 30 0</pre></div></div><div><h3>End</h3><p>Stop now</p><div class="cmd"><pre>mode brake</pre></div><p>Come home and land</p><div class="cmd"><pre>mode rtl</pre></div><p>Land here</p><div class="cmd"><pre>mode land</pre></div></div></div></div></section>
+<section class="band plane" id="move"><div class="in">
+<h2>Move it by command</h2>
+<p>These work in <b>guided</b> mode while flying. Directions are relative to the drone's nose, and the third number is <b>down</b>, so a negative value climbs.</p>
+<div class="two">
+<figure>
+<svg viewBox="0 0 560 330" role="img" aria-label="Position axes. From above, first number is forward and second is right. From the side, a negative third number is up.">
+<rect width="560" height="330" fill="var(--plane)"/><path d="M290 20V310" stroke="var(--rule)" stroke-width="2"/>
+<g fill="var(--soft)" font-size="15"><text x="16" y="28">From above</text><text x="306" y="28">From the side</text></g>
+<g stroke="#ff5c1a" stroke-width="5" fill="none"><path d="M120 165V78" marker-end="url(#ah)"/><path d="M165 220H240" marker-end="url(#ah)"/><path d="M425 145V75" marker-end="url(#ah)"/><path d="M425 215V285" marker-end="url(#ah)"/></g>
+<use href="#top" transform="translate(120 220) scale(1.1)"/><use href="#side" transform="translate(425 182) scale(1.35)"/>
+<g fill="var(--ink)" font-size="17"><text x="136" y="92">forward</text><text x="190" y="205">right</text><text x="442" y="92">up</text><text x="442" y="282">down</text></g>
+<g fill="var(--ink)" font-size="15"><text class="mono" x="136" y="114">position 10 0 0</text><text class="mono" x="122" y="292">position 0 10 0</text><text class="mono" x="306" y="116">0 0 -5</text><text class="mono" x="306" y="282">0 0 5</text></g>
+</svg>
+<figcaption><code>position forward right down</code>, in metres from where the drone is now.</figcaption>
+</figure>
+<table class="stack"><thead><tr><th>Type</th><th>What happens</th></tr></thead><tbody>
+<tr><td><code>guided forward 10</code></td><td>Flies 10 m the way it is facing</td></tr>
+<tr><td><code>position 0 10 0</code></td><td>Goes 10 m to its right, turning to face that way</td></tr>
+<tr><td><code>position 0 0 -5</code></td><td>Climbs 5 m</td></tr>
+<tr><td><code>setyaw 90 30 0</code></td><td>Turns to face east at 30° a second. End with <code>1</code> instead of <code>0</code> to turn by that amount</td></tr>
+<tr><td><code>setspeed 2</code></td><td>Limits travel to 2 m/s, good for watching closely</td></tr>
+<tr><td><code>velocity 3 0 0</code></td><td>Moves forward at 3 m/s for about 3 seconds, then stops</td></tr>
+</tbody></table>
+</div>
+<div class="two" style="margin-top:28px"><div><h3>Try this: fly a box</h3><p>After taking off, send these one at a time and let each finish. The drone turns to face the way it travels, so "right" four times brings it back to where it began.</p></div>
+<div class="cmd"><pre>position 0 10 0
+position 0 10 0
+position 0 10 0
+position 0 10 0</pre></div></div>
+</div></section>
+<section class="band" id="sticks"><div class="in">
+<h2>Fly it with sticks</h2>
+<p>Real pilots use two sticks. You can push them by typing <code>rc channel value</code>. 1500 is the middle, 1000 and 2000 are the ends. A stick stays where you put it until you move it back.</p>
+<figure>
+<svg viewBox="0 0 1000 330" role="img" aria-label="Two sticks. Left: channel 3 up and down for climb and descend, channel 4 left and right to turn. Right: channel 2 for forward and back, channel 1 for left and right.">
+<rect x="10" y="10" width="980" height="310" rx="34" fill="var(--road)"/>
+<g fill="#1b1e22" stroke="#6b727a" stroke-width="3"><circle cx="270" cy="165" r="82"/><circle cx="730" cy="165" r="82"/></g>
+<g fill="#aeb6bc" stroke="#e9ecee" stroke-width="2"><circle cx="270" cy="165" r="25"/><circle cx="730" cy="165" r="25"/></g>
+<g stroke="#ff5c1a" stroke-width="5"><path d="M270 136V98" marker-end="url(#ah)"/><path d="M270 194V232" marker-end="url(#ah)"/><path d="M241 165H203" marker-end="url(#ah)"/><path d="M299 165H337" marker-end="url(#ah)"/><path d="M730 136V98" marker-end="url(#ah)"/><path d="M730 194V232" marker-end="url(#ah)"/><path d="M701 165H663" marker-end="url(#ah)"/><path d="M759 165H797" marker-end="url(#ah)"/></g>
+<g fill="#f4f4f0" font-size="19" text-anchor="middle"><text x="270" y="44">Climb</text><text class="mono" x="270" y="68" font-size="17">rc 3 1700</text><text x="270" y="276">Descend</text><text class="mono" x="270" y="300" font-size="17">rc 3 1300</text><text x="730" y="44">Forward</text><text class="mono" x="730" y="68" font-size="17">rc 2 1400</text><text x="730" y="276">Back</text><text class="mono" x="730" y="300" font-size="17">rc 2 1600</text>
+<text x="108" y="158">Turn left</text><text class="mono" x="108" y="182" font-size="17">rc 4 1400</text><text x="425" y="158">Turn right</text><text class="mono" x="425" y="182" font-size="17">rc 4 1600</text><text x="578" y="158">Left</text><text class="mono" x="578" y="182" font-size="17">rc 1 1400</text><text x="890" y="158">Right</text><text class="mono" x="890" y="182" font-size="17">rc 1 1600</text></g>
+</svg>
+</figure>
+<div class="two" style="margin-top:24px">
+<div><h3>A short stick flight</h3><p>Start hovering in guided mode. Centre the throttle, switch to loiter, nudge forward, then let go.</p>
+<div class="warn"><p><b>Centre the throttle before you switch.</b> The simulated throttle starts at the bottom. If you enter loiter without <code>rc 3 1500</code>, the drone drops towards the ground straight away.</p></div></div>
+<div class="cmd"><pre>rc 3 1500
+mode loiter
+rc 2 1400
+rc 2 1500</pre></div>
+</div>
+</div></section>
+<section class="band plane" id="modes"><div class="in">
+<h2>Modes decide who is flying</h2>
+<p>The further down this list, the more the autopilot does. Change with <code>mode name</code>.</p>
+<table class="stack"><thead><tr><th>Mode</th><th>What you control</th><th>Use it for</th></tr></thead><tbody>
+<tr><td>stabilize</td><td>Tilt and raw motor power</td><td>Hard. Leave it for later, ideally with a joystick</td></tr>
+<tr><td>alt_hold</td><td>Tilt. Height is held, but it drifts sideways</td><td>Learning to steer without GPS help</td></tr>
+<tr><td>loiter</td><td>Direction. It stops and holds its spot when sticks are centred</td><td>Everyday stick flying</td></tr>
+<tr><td>guided</td><td>Where to go, by command or map click</td><td>Most of this guide</td></tr>
+<tr><td>circle</td><td>Nothing. It flies a circle at the set radius</td><td>Watching something from all sides</td></tr>
+<tr><td>auto</td><td>Nothing. It flies the loaded mission</td><td>Missions</td></tr>
+<tr><td>brake</td><td>Nothing. It stops quickly and holds</td><td>"Stop now"</td></tr>
+<tr><td>rtl</td><td>Nothing. It comes home and lands</td><td>Ending a flight</td></tr>
+<tr><td>land</td><td>Nothing. It lands where it is</td><td>Ending a flight right here</td></tr>
+</tbody></table>
+<p style="margin-top:16px">Set <code>rc 3 1500</code> once after takeoff and you can move between any of the hovering modes safely.</p>
+</div></section>
+<section class="band" id="map"><div class="in"><div class="two">
+<div><h2>Click the map to go there</h2>
+<p>With the drone flying in guided mode, right-click a spot on the Map and choose <b>Fly To</b>. Enter a height such as 15, leave the frame on <b>AboveHome</b>, and confirm.</p>
+<p>Stay within a few hundred metres. The Gazebo runway is small, and the drone soon becomes a dot.</p></div>
+<svg viewBox="0 0 560 300" role="img" aria-label="Right-click a point on the map and choose Fly To; the drone flies there."><rect width="560" height="300" fill="var(--grass)"/><path d="M60 0 130 300H190L120 0z" fill="var(--road)"/><path d="M93 10 157 290" stroke="var(--mark)" stroke-width="4" stroke-dasharray="22 16"/><path d="M168 205 338 92" stroke="#ff5c1a" stroke-width="5" stroke-dasharray="12 9" marker-end="url(#ah)"/><use href="#top" transform="translate(140 224) rotate(56) scale(.8)"/><circle cx="352" cy="82" r="8" fill="#ff5c1a" stroke="#fff" stroke-width="3"/><g transform="translate(366 88)"><rect width="172" height="108" fill="#fff" stroke="#1b1e22" stroke-width="2"/><rect x="1" y="1" width="170" height="35" fill="#4db5e6"/><g fill="#1b1e22" font-size="17"><text x="14" y="25">Fly To</text><text x="14" y="60">Terrain Check</text><text x="14" y="92">Show Position</text></g></g></svg>
+</div><div class="two" style="margin-top:28px"><figure class="shot"><button type="button" aria-label="Enlarge: Map with home, the flown path and the drone marked"><svg viewBox="0 0 840 555" role="img" aria-label="Map with home, the flown path and the drone marked"><image href="shot-map.jpg" width="840" height="555"/><rect x="206" y="318" width="92" height="94" rx="5" fill="none" stroke="#ff5c1a" stroke-width="3.2"/><path d="M148 455L201 409" stroke="#ff5c1a" stroke-width="4.2" marker-end="url(#ah)"/><rect x="236" y="232" width="146" height="82" rx="5" fill="none" stroke="#ff5c1a" stroke-width="3.2"/><path d="M486 145L372 227" stroke="#ff5c1a" stroke-width="4.2" marker-end="url(#ah)"/><rect x="75" y="455" width="90" height="49" rx="10" fill="#ff5c1a"/><text x="120" y="490" font-size="29" text-anchor="middle" fill="#1b1206">Home</text><rect x="298" y="95" width="443" height="49" rx="10" fill="#ff5c1a"/><text x="520" y="130" font-size="29" text-anchor="middle" fill="#1b1206">Drone, arrow shows its nose</text></svg></button><figcaption>The Map, zoomed in, after flying forward 30 m and then right 20 m. The yellow line is the path flown.</figcaption></figure><div><h3>Reading the Map</h3><p>The house is home, where the drone took off and where <code>mode rtl</code> returns. Each yellow square is 100 m wide. Scroll to zoom.</p></div></div></div></section>
+<section class="band plane" id="missions"><div class="in">
+<h2>Let it fly a mission</h2>
+<p>A mission is a list of points flown in order. There is a ready-made one in your flights folder, <code>square.waypoints</code>.</p>
+<div class="two">
+<svg viewBox="0 0 560 400" role="img" aria-label="The square mission: take off, north 30 metres, east 30 metres at 15 metres high with a 3 second wait, south, then west back home and return to land.">
+<rect width="560" height="400" fill="var(--plane)"/>
+<g stroke="#ff5c1a" stroke-width="5" fill="none"><path d="M150 292V98" marker-end="url(#ah)"/><path d="M172 80H382" marker-end="url(#ah)"/><path d="M405 100V292" marker-end="url(#ah)"/><path d="M382 315H190" marker-end="url(#ah)"/></g>
+<g fill="var(--bg)" stroke="var(--ink)" stroke-width="3"><circle cx="150" cy="80" r="18"/><circle cx="405" cy="80" r="18"/><circle cx="405" cy="315" r="18"/></g>
+<use href="#top" transform="translate(150 325) scale(.8)"/>
+<g fill="var(--ink)" font-size="17" text-anchor="middle"><text x="150" y="86">2</text><text x="405" y="86">3</text><text x="405" y="321">4</text></g>
+<g fill="var(--ink)" font-size="16"><text x="100" y="48">10 m high</text><text x="350" y="42">15 m high,</text><text x="350" y="60" dy="-1"></text><text x="432" y="86">waits 3 s</text><text x="432" y="321">10 m high</text><text x="70" y="378">1 take off, 5 return, 6 land</text><text x="246" y="70">30 m</text><text x="418" y="205">30 m</text></g>
+<path d="M500 200V150" stroke="var(--ink)" stroke-width="3"/><path d="M500 140 508 156H492z" fill="var(--ink)"/><text x="494" y="222" font-size="16" fill="var(--ink)">N</text>
+</svg>
+<div><h3>Fly the ready-made square</h3><p>Take off to 10 m in guided first, then:</p>
+<div class="cmd"><pre>wp load square.waypoints
+wp list
+mode auto</pre></div>
+<p>It lands and disarms by itself at the end. During the flight, <code>wp set 4</code> skips to point 4 and <code>mode guided</code> takes control back.</p>
+<h3>Draw your own</h3><p>Clear the old mission and start drawing with a height in metres. Left-click each point on the Map, then right-click to finish and upload.</p>
+<div class="cmd"><pre>wp clear
+wp draw 15</pre></div>
+<p>Take off, then use <code>mode auto</code>. A drawn mission has no landing, so it hovers at the last point. Finish with <code>mode rtl</code>. Keep a good one with <code>wp save mine.waypoints</code>.</p></div>
+</div></div></section>
+<section class="band" id="tune"><div class="in">
+<h2>Change settings, then add a fence</h2>
+<div class="two">
+<div><h3>Read and change a setting</h3><div class="cmd"><pre>param show CIRCLE_*
+param set CIRCLE_RADIUS_M 5</pre></div>
+<table class="stack"><thead><tr><th>Setting</th><th>Meaning</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>CIRCLE_RADIUS_M</code></td><td>Circle size</td><td>10 m</td></tr>
+<tr><td><code>CIRCLE_RATE</code></td><td>Turn rate in circle</td><td>20°/s</td></tr>
+<tr><td><code>RTL_ALT_M</code></td><td>Height for coming home</td><td>15 m</td></tr>
+<tr><td><code>WP_SPD</code></td><td>Mission speed</td><td>10 m/s</td></tr>
+</tbody></table>
+<p style="margin-top:14px">Changes are remembered next time. You are on a development version, and it renamed several settings, so names in older tutorials (such as <code>RTL_ALT</code> or <code>WPNAV_SPEED</code>) may not exist. Search with <code>param show RTL*</code>.</p></div>
+<div><figure>
+<svg viewBox="0 0 560 300" role="img" aria-label="A 30 metre fence around home. The drone flies towards the edge and stops about 2 metres inside it."><rect width="560" height="300" fill="var(--bg)"/><circle cx="250" cy="150" r="132" fill="var(--sky)" fill-opacity=".35" stroke="#ff5c1a" stroke-width="5" stroke-dasharray="14 9"/><path d="M250 138 264 150V164H236V150z" fill="var(--ink)"/><text x="250" y="188" text-anchor="middle" font-size="16" fill="var(--ink)">home</text><path d="M276 152H310" stroke="#ff5c1a" stroke-width="5" marker-end="url(#ah)"/><use href="#top" transform="translate(346 152) rotate(90) scale(.62)"/><text x="398" y="140" font-size="16" fill="var(--ink)">stops here</text><text x="250" y="60" text-anchor="middle" font-size="16" fill="var(--ink)">30 m</text></svg></figure>
+<h3 style="margin-top:14px">Build an invisible wall</h3><div class="cmd"><pre>param set FENCE_RADIUS 30
+param set FENCE_ENABLE 1</pre></div>
+<p>Now fly at it in loiter. In testing the drone stopped at 28 m however long the stick was held, and refused a guided target outside. Turn it off with <code>param set FENCE_ENABLE 0</code>.</p></div>
+</div></div></section>
+<section class="band plane" id="fail"><div class="in"><div class="two">
+<div><h2>Break the GPS on purpose</h2><p>This is what a simulator is for. Hover in loiter at 10 m, then switch the GPS off.</p>
+<div class="cmd"><pre>param set SIM_GPS1_ENABLE 0</pre></div>
+<p>Within several seconds the Console says <code>EKF Failsafe: changed to Land Mode</code>, and the drone lands itself without knowing where it is.</p>
+<p>Turn it back on before the next flight, then wait for "is using GPS" and "pre-arm good" again:</p><div class="cmd"><pre>param set SIM_GPS1_ENABLE 1</pre></div></div>
+<svg viewBox="0 0 560 340" role="img" aria-label="GPS signal is lost, the drone switches to land mode and descends."><rect width="560" height="340" fill="var(--sky)"/><rect y="285" width="560" height="55" fill="var(--road)"/><path d="M20 312H540" stroke="var(--mark)" stroke-width="5" stroke-dasharray="36 22"/><g transform="translate(420 62) rotate(20)"><rect x="-14" y="-14" width="28" height="28" fill="#e9ecee" stroke="#1b1e22" stroke-width="2"/><path d="M-62-10h42v20h-42zM20-10h42v20H20z" fill="#24517a" stroke="#1b1e22" stroke-width="2"/></g><path d="M385 88 240 142" stroke="var(--skyink)" stroke-width="3" stroke-dasharray="6 8"/><path d="M297 98 327 130M327 98 297 130" stroke="#ff5c1a" stroke-width="7"/><use href="#side" transform="translate(180 158) scale(1.4)"/><path d="M180 195V262" stroke="#ff5c1a" stroke-width="5" marker-end="url(#ah)"/><g fill="var(--skyink)" font-size="17"><text x="342" y="128">signal lost</text><text x="198" y="234">lands by itself</text></g></svg>
+</div></div></section>
+<section class="band" id="stuck"><div class="in">
+<h2>When something is not working</h2>
+<table class="stack"><thead><tr><th>You see</th><th>Do this</th></tr></thead><tbody>
+<tr><td>Typing does nothing</td><td>You may be in the black ArduCopter window. Use Terminal 2, where the prompt ends in <code>&gt;</code></td></tr>
+<tr><td>Arming refused, "waiting for home"</td><td>It is not ready. Wait for "pre-arm good" and repeat <code>arm throttle</code></td></tr>
+<tr><td>Armed, then motors stopped</td><td>It waited over 10 seconds on the ground. Arm again and take off promptly</td></tr>
+<tr><td><code>takeoff</code> does nothing</td><td>Check that the prompt says <code>GUIDED&gt;</code> and that it is armed</td></tr>
+<tr><td>It sinks after a mode change</td><td>Type <code>rc 3 1500</code></td></tr>
+<tr><td>It will not stop drifting</td><td>A stick is still pushed. Type <code>rc 1 1500</code>, <code>rc 2 1500</code> and <code>rc 4 1500</code>, or <code>mode brake</code></td></tr>
+<tr><td>It flipped or crashed</td><td>Restart both terminals, see below</td></tr>
+<tr><td>Settings are a mess</td><td>Restart ArduPilot with <code>-w</code> added, which resets every setting</td></tr>
+</tbody></table>
+<p style="margin-top:24px">To stop, restart or reset everything, see <a class="next" href="index.html#stop">the running guide</a>.</p>
+</div></section>
+<footer class="band"><div class="in"><p>Checked on ArduCopter 4.8.0-dev. Takeoff was flown in Gazebo. The movement, stick, circle, mission, fence and GPS-loss commands were flown on ArduPilot's built-in simulator, so distances and timing may differ slightly in Gazebo. The map clicks and the drawn mission were checked in the program's code but not flown. Screenshots are from a real flight on this computer, run as a separate copy.</p></div></footer>
+<script src="../guide.js"></script>
+</body>
+</html>

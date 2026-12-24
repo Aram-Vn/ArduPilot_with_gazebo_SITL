@@ -1,0 +1,15 @@
+# Simulator output, in case it is started from this folder
+*.BIN
+*.tlog
+*.tlog.raw
+*.parm
+eeprom.bin
+logs/
+terrain/
+
+# Editors, Python and system files
+.vscode/
+.idea/
+__pycache__/
+*.swp
+.DS_Store
