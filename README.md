@@ -99,6 +99,7 @@ That was your first flight. The guides take it from here.
 | 3 | [Fly the copter](https://aram-vn.github.io/ArduPilot_with_gazebo_SITL/copter/flying.html) | First flight, moving by command and by stick, flight modes, missions, a safety fence, and what happens when GPS fails |
 | 4 | [Run the plane](https://aram-vn.github.io/ArduPilot_with_gazebo_SITL/plane/index.html) | Start, stop and reset the plane |
 | 5 | [Fly the plane](https://aram-vn.github.io/ArduPilot_with_gazebo_SITL/plane/flying.html) | Takeoff, steering, automatic landing, and why a plane is not a copter |
+| Any time | [Gazebo camera](https://aram-vn.github.io/ArduPilot_with_gazebo_SITL/gazebo/camera.html) | Following the drone, other ways to watch, mouse controls |
 
 Guides 2 to 5 are web pages with screenshots from real simulator flights, diagrams, copy buttons and steps to tick off.
 
@@ -111,7 +112,7 @@ Guides 2 to 5 are web pages with screenshots from real simulator flights, diagra
 │   └── check_links.py         finds broken links in the guides
 ├── docs/
 │   ├── index.html             start page of the illustrated guides
-│   ├── copter/  plane/        the guides and their screenshots
+│   ├── copter/ plane/ gazebo/ the guides and their screenshots
 │   ├── how-it-works.md        the ideas behind it
 │   └── install.md             options, manual install, updating, troubleshooting
 └── missions/

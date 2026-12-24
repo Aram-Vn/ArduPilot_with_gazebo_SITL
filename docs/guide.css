@@ -136,3 +136,14 @@ h1{font-size:60px}h2{font-size:42px}h3{font-size:22px}
 .cmd pre{font-size:17px}
 figcaption,th,.toc p{font-size:17px}
 }
+
+/* Moving pictures with a Pause button, and rows of small step pictures */
+.clip{margin:0}
+.clip video{display:block;width:100%;height:auto;border:1px solid var(--rule);background:#111418}
+.clip button{min-height:44px;margin-top:8px;padding:6px 16px;border:2px solid var(--rule);background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+@media(min-width:1200px){.watch{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}}
+.sets{margin-top:28px}
+.shots{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:700px){.shots{grid-template-columns:repeat(3,minmax(0,1fr))}.shots li{display:flex;flex-direction:column;justify-content:space-between}}
+.shots p{margin:0 0 10px}
+td a:not([class]),.in p a:not([class]){color:inherit}

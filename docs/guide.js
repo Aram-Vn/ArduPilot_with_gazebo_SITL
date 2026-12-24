@@ -45,6 +45,20 @@
     dlg.showModal();
   };
 
+  // Clips play while they are on screen. Anyone can pause them, and they wait for Play when the system asks for less motion.
+  const calm = matchMedia('(prefers-reduced-motion:reduce)');
+  for (const f of document.querySelectorAll('.clip')) {
+    const v = f.querySelector('video'), b = document.createElement('button');
+    let wanted = !calm.matches, seen = false;
+    const run = () => { if (wanted && seen) v.play().catch(() => {}); else v.pause(); };
+    const show = () => { b.textContent = v.paused ? 'Play' : 'Pause'; b.setAttribute('aria-label', b.textContent + ' clip: ' + f.querySelector('figcaption').textContent); };
+    v.controls = false; v.onplay = v.onpause = show;
+    b.type = 'button'; b.onclick = () => { wanted = v.paused; seen = true; run(); };
+    calm.addEventListener('change', () => { wanted = !calm.matches; run(); });
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(v);
+    show(); f.append(b);
+  }
+
   // Contents: always open beside the text, folded on small screens.
   const toc = document.querySelector('.toc');
   if (toc) {
