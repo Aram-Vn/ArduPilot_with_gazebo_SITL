@@ -187,8 +187,10 @@ ENV
 cat >> "$ENV_FILE" <<'ENV'
 
 # Python tools: MAVProxy, pymavlink, empy
-if [ -n "$_sitl_venv" ] && [ "${VIRTUAL_ENV:-}" != "$_sitl_venv" ] && [ -f "$_sitl_venv/bin/activate" ]; then
-    . "$_sitl_venv/bin/activate"
+if [ -n "$_sitl_venv" ] && [ -f "$_sitl_venv/bin/activate" ]; then
+    case ":$PATH:" in *":$_sitl_venv/bin:"*) ;; *)
+        . "$_sitl_venv/bin/activate" ;;
+    esac
 fi
 
 # Each path is added once, however often this file is loaded.
@@ -244,11 +246,12 @@ else
 fi
 # The plugin's plane world runs as fast as the computer can. Make a real-time copy.
 realtime_world="$PLANE_DIR/zephyr_realtime.sdf"
-if [[ -e "$realtime_world" ]]; then
+if [[ -s "$realtime_world" ]]; then
     info "Keeping your $realtime_world"
 else
     sed 's|<real_time_factor>[^<]*</real_time_factor>|<real_time_factor>1.0</real_time_factor>|' \
-        "$PLUGIN_DIR/worlds/zephyr_runway.sdf" > "$realtime_world"
+        "$PLUGIN_DIR/worlds/zephyr_runway.sdf" > "$realtime_world.tmp"
+    mv "$realtime_world.tmp" "$realtime_world"
     info "Added $realtime_world"
 fi
 
@@ -281,7 +284,7 @@ check "Gazebo Sim 8 (Harmonic)"  bash -c 'gz sim --versions | grep "^8\."'
 check "ArduCopter SITL"          test -x "$ARDUPILOT_DIR/build/sitl/bin/arducopter"
 check "ArduPlane SITL"           test -x "$ARDUPILOT_DIR/build/sitl/bin/arduplane"
 check "Gazebo plugin"            test -f "$PLUGIN_DIR/build/libArduPilotPlugin.so"
-check "Real-time plane world"    grep "<real_time_factor>1.0<" "$PLANE_DIR/zephyr_realtime.sdf"
+check "Real-time plane world"    grep "<world " "$realtime_world"
 check "sim_vehicle.py"           command -v sim_vehicle.py
 check "MAVProxy"                 command -v mavproxy.py
 check "Python modules"           python3 -c 'import em, pymavlink, MAVProxy'

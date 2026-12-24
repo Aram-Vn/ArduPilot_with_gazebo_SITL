@@ -28,7 +28,7 @@ No drone or flying experience needed.
 
 - **The real autopilot.** ArduPilot is the software that flies real drones. Here it runs on your computer instead of a flight controller.
 - **A 3D world.** Gazebo simulates the physics and the sensors, and shows you the flight.
-- **Safe mistakes.** Crash it, fly into a fence or switch off the GPS. A restart fixes everything.
+- **Safe mistakes.** Crash it, fly into a fence or switch off the GPS. A restart puts the drone back on the runway, and adding `-w` to `sim_vehicle.py` once resets every setting.
 
 ## Quick start
 

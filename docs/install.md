@@ -92,11 +92,11 @@ git clone https://github.com/ArduPilot/ardupilot_gazebo.git
 
 **2. Install ArduPilot's build tools**
 
-Read [what changes on your system](#what-changes-on-your-system) first. `DO_AP_STM_ENV=0` skips the STM32 compiler, which is only needed to build firmware for real flight controllers.
+Read [what changes on your system](#what-changes-on-your-system) first. `DO_AP_STM_ENV=0` skips the STM32 compiler, which is only needed to build firmware for real flight controllers. `SKIP_AP_COMPLETION_ENV=1` keeps it from adding a line to `~/.bashrc`.
 
 ```bash
 cd ~/Ardu_dev/ardupilot
-DO_AP_STM_ENV=0 Tools/environment_install/install-prereqs-ubuntu.sh -y
+DO_AP_STM_ENV=0 SKIP_AP_COMPLETION_ENV=1 Tools/environment_install/install-prereqs-ubuntu.sh -y
 ```
 
 **3. Install Gazebo Harmonic**
@@ -219,7 +219,7 @@ The illustrated guides have more help for problems while flying.
 
 ## Uninstall
 
-1. Delete the block between `# >>> ArduPilot Gazebo SITL >>>` and `# <<< ArduPilot Gazebo SITL <<<` in `~/.bashrc` and `~/.zshrc`, and the ArduPilot lines in `~/.profile`.
+1. Delete the block between `# >>> ArduPilot Gazebo SITL >>>` and `# <<< ArduPilot Gazebo SITL <<<` in `~/.bashrc` and `~/.zshrc`, and the ArduPilot lines in `~/.profile`. If you installed by hand, also delete the lines you added yourself and any line in `~/.bashrc` that ends in `Tools/completion/completion.bash"`.
 2. Delete `ardupilot`, `ardupilot_gazebo` and `sitl_env.sh` in `~/Ardu_dev`, and `~/venv-ardupilot`. Keep `flights` and `flights-plane` if you want your logs.
 3. Remove Gazebo with `sudo apt remove gz-harmonic && sudo apt autoremove`. Read the list of packages before you agree.
 
