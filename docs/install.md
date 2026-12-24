@@ -124,15 +124,14 @@ sudo apt-get update
 sudo apt-get install -y git curl gnupg lsb-release
 mkdir -p ~/Ardu_dev/flights ~/Ardu_dev/flights-plane
 cd ~/Ardu_dev
-git clone --recurse-submodules https://github.com/ArduPilot/ardupilot.git
-git clone https://github.com/ArduPilot/ardupilot_gazebo.git
+[ -e ardupilot/.git ] || git clone https://github.com/ArduPilot/ardupilot.git
+git -C ardupilot submodule update --init --recursive
+[ -e ardupilot_gazebo/.git ] || git clone https://github.com/ArduPilot/ardupilot_gazebo.git
 ```
 
-If git says that a folder `already exists and is not an empty directory`, that download was started before. Keep the folder and fetch whatever is missing:
+These commands skip what is already downloaded and fetch what is missing, so you can run them again.
 
-```bash
-git -C ~/Ardu_dev/ardupilot submodule update --init --recursive
-```
+If git says that a folder `already exists and is not an empty directory`, the folder was not downloaded with git. Rename it, for example with `mv ardupilot ardupilot-old`, and run the last three commands again.
 
 ### Step 2: Install ArduPilot's build tools
 
@@ -189,11 +188,11 @@ If the computer runs out of memory, add `-j2` to both `./waf` build commands, as
 
 ### Step 7: Add the files used by the guides
 
-The plugin's plane world has no speed limit and runs several times too fast to fly by hand. The second command makes a copy that runs in real time.
+The plugin's plane world has no speed limit and runs several times too fast to fly by hand. The second command makes a copy that runs in real time. Files you already have are kept.
 
 ```bash
-cp ~/Ardu_dev/ArduPilot_with_gazebo_SITL/missions/square.waypoints ~/Ardu_dev/flights/
-sed 's|<real_time_factor>[^<]*<|<real_time_factor>1.0<|' ~/Ardu_dev/ardupilot_gazebo/worlds/zephyr_runway.sdf > ~/Ardu_dev/flights-plane/zephyr_realtime.sdf
+[ -s ~/Ardu_dev/flights/square.waypoints ] || cp ~/Ardu_dev/ArduPilot_with_gazebo_SITL/missions/square.waypoints ~/Ardu_dev/flights/
+[ -s ~/Ardu_dev/flights-plane/zephyr_realtime.sdf ] || sed 's|<real_time_factor>[^<]*<|<real_time_factor>1.0<|' ~/Ardu_dev/ardupilot_gazebo/worlds/zephyr_runway.sdf > ~/Ardu_dev/flights-plane/zephyr_realtime.sdf
 ```
 
 ### Step 8: Check the result
