@@ -4,6 +4,7 @@
 
 - [Requirements](#requirements)
 - [Install with the script](#install-with-the-script)
+- [If the script fails](#if-the-script-fails)
 - [Install by hand](#install-by-hand)
 - [Run Gazebo on an NVIDIA card](#run-gazebo-on-an-nvidia-card)
 - [Update](#update)
@@ -40,7 +41,7 @@ What it does:
 5. Writes `sitl_env.sh` and loads it from `~/.bashrc` and `~/.zshrc`
 6. Checks that every part is in place
 
-If it stops halfway, fix the problem and run it again. Existing downloads are reused and never updated or overwritten.
+If it stops halfway, see [If the script fails](#if-the-script-fails). Existing downloads are reused and never updated or overwritten.
 
 ### What changes on your system
 
@@ -75,11 +76,48 @@ The script itself adds the Gazebo package source and one marked block to `~/.bas
 ~/venv-ardupilot/                 Python tools such as MAVProxy (not on Ubuntu 22.04)
 ```
 
+## If the script fails
+
+**1. Run it again.** Many failures are a lost connection or a busy package manager. Finished downloads and builds are reused.
+
+```bash
+cd ~/Ardu_dev/ArduPilot_with_gazebo_SITL
+./scripts/install_and_setup.sh
+```
+
+**2. If it stops at the same place, continue by hand.** Find the last blue line that starts with `==>`. It names the part that failed. Start at the matching step below and do every step after it.
+
+| The last `==>` line says | Continue from |
+|---|---|
+| Installing basic tools, Getting ArduPilot, Getting the ArduPilot Gazebo plugin | [Step 1](#step-1-get-the-source-code) |
+| Installing ArduPilot build tools | [Step 2](#step-2-install-ardupilots-build-tools) |
+| Installing Gazebo Harmonic | [Step 3](#step-3-install-gazebo-harmonic) |
+| Installing plugin libraries | [Step 4](#step-4-install-the-plugins-libraries) |
+| Writing ... sitl_env.sh, Building ArduPilot, Building the Gazebo plugin | [Step 5](#step-5-set-up-your-terminal), then 6 to 8 |
+| Adding the files used by the guides | [Step 7](#step-7-add-the-files-used-by-the-guides), then 5 and 8 |
+| Setting up new terminals | [Step 5](#step-5-set-up-your-terminal), then 8 |
+| Checking the result | [Step 8](#step-8-check-the-result). It says which step to repeat |
+
+**Common causes**
+
+| The error says | What to do |
+|---|---|
+| `Could not get lock /var/lib/dpkg/lock` | Ubuntu is installing updates. Wait a few minutes and run the script again |
+| `dpkg was interrupted` | Run `sudo dpkg --configure -a`, then the script |
+| `Unable to fetch some archives`, `Could not resolve host`, `early EOF` | The connection dropped. Check your internet and run the script again |
+| `unmet dependencies` or `held broken packages` | Run `sudo apt --fix-broken install`. Read the list of packages before you agree, then run the script |
+| `Killed`, or the computer freezes while building | It ran out of memory. Run the script with `--jobs 2`, or `--jobs 1` |
+| `No space left on device` | Free some disk space. About 10 GB is needed |
+
+Still stuck? [Open an issue](https://github.com/Aram-Vn/ArduPilot_with_gazebo_SITL/issues) with your Ubuntu version, the last `==>` line and the error text below it.
+
 ## Install by hand
 
-These are the same steps as the script. Skip this section if you used it.
+These are the same steps as the script. Use them if the script failed or if you want to see each part. If you used the script and it finished, skip this section.
 
-**1. Get the source code**
+Run the commands one at a time and stop if one shows an error. The steps use `~/Ardu_dev`.
+
+### Step 1: Get the source code
 
 ```bash
 sudo apt-get update
@@ -90,7 +128,13 @@ git clone --recurse-submodules https://github.com/ArduPilot/ardupilot.git
 git clone https://github.com/ArduPilot/ardupilot_gazebo.git
 ```
 
-**2. Install ArduPilot's build tools**
+If git says that a folder `already exists and is not an empty directory`, that download was started before. Keep the folder and fetch whatever is missing:
+
+```bash
+git -C ~/Ardu_dev/ardupilot submodule update --init --recursive
+```
+
+### Step 2: Install ArduPilot's build tools
 
 Read [what changes on your system](#what-changes-on-your-system) first. `DO_AP_STM_ENV=0` skips the STM32 compiler, which is only needed to build firmware for real flight controllers. `SKIP_AP_COMPLETION_ENV=1` keeps it from adding a line to `~/.bashrc`.
 
@@ -99,7 +143,7 @@ cd ~/Ardu_dev/ardupilot
 DO_AP_STM_ENV=0 SKIP_AP_COMPLETION_ENV=1 Tools/environment_install/install-prereqs-ubuntu.sh -y
 ```
 
-**3. Install Gazebo Harmonic**
+### Step 3: Install Gazebo Harmonic
 
 ```bash
 sudo curl -fsSL https://packages.osrfoundation.org/gazebo.gpg --output /usr/share/keyrings/pkgs-osrf-archive-keyring.gpg
@@ -108,7 +152,7 @@ sudo apt-get update
 sudo apt-get install -y gz-harmonic
 ```
 
-**4. Install the plugin's libraries**
+### Step 4: Install the plugin's libraries
 
 ```bash
 sudo apt-get install -y cmake libgz-sim8-dev rapidjson-dev libopencv-dev \
@@ -116,9 +160,9 @@ sudo apt-get install -y cmake libgz-sim8-dev rapidjson-dev libopencv-dev \
   gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav gstreamer1.0-gl
 ```
 
-**5. Set up your terminal**
+### Step 5: Set up your terminal
 
-Add these lines to the end of `~/.bashrc`, or `~/.zshrc` if you use zsh, then open a new terminal.
+Add these lines to the end of `~/.bashrc`, or `~/.zshrc` if you use zsh. Then **open a new terminal** and use it for the remaining steps.
 
 ```bash
 [ -f ~/venv-ardupilot/bin/activate ] && . ~/venv-ardupilot/bin/activate
@@ -128,7 +172,7 @@ export GZ_SIM_SYSTEM_PLUGIN_PATH=$HOME/Ardu_dev/ardupilot_gazebo/build:$GZ_SIM_S
 export GZ_SIM_RESOURCE_PATH=$HOME/Ardu_dev/ardupilot_gazebo/models:$HOME/Ardu_dev/ardupilot_gazebo/worlds:$GZ_SIM_RESOURCE_PATH
 ```
 
-**6. Build**
+### Step 6: Build
 
 ```bash
 cd ~/Ardu_dev/ardupilot
@@ -141,7 +185,9 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo
 cmake --build build -j4
 ```
 
-**7. Add the files used by the guides**
+If the computer runs out of memory, add `-j2` to both `./waf` build commands, as in `./waf -j2 copter`, and use `-j2` instead of `-j4` in the last line.
+
+### Step 7: Add the files used by the guides
 
 The plugin's plane world has no speed limit and runs several times too fast to fly by hand. The second command makes a copy that runs in real time.
 
@@ -149,6 +195,30 @@ The plugin's plane world has no speed limit and runs several times too fast to f
 cp ~/Ardu_dev/ArduPilot_with_gazebo_SITL/missions/square.waypoints ~/Ardu_dev/flights/
 sed 's|<real_time_factor>[^<]*<|<real_time_factor>1.0<|' ~/Ardu_dev/ardupilot_gazebo/worlds/zephyr_runway.sdf > ~/Ardu_dev/flights-plane/zephyr_realtime.sdf
 ```
+
+### Step 8: Check the result
+
+Paste this into a new terminal:
+
+```bash
+gz sim --versions
+ls ~/Ardu_dev/ardupilot/build/sitl/bin/arducopter ~/Ardu_dev/ardupilot/build/sitl/bin/arduplane
+ls ~/Ardu_dev/ardupilot_gazebo/build/libArduPilotPlugin.so
+command -v sim_vehicle.py mavproxy.py
+python3 -c 'import em, pymavlink, MAVProxy; print("Python tools OK")'
+ls ~/Ardu_dev/flights/square.waypoints ~/Ardu_dev/flights-plane/zephyr_realtime.sdf
+```
+
+| Command | You should see | If not, repeat |
+|---|---|---|
+| `gz sim --versions` | A version that starts with `8.` | Step 3 |
+| First `ls` | Both paths, no error | Step 6, ArduPilot part |
+| Second `ls` | The path, no error | Step 4, then the plugin part of step 6 |
+| `command -v` | Two paths | Step 5 if `sim_vehicle.py` is missing, step 2 if `mavproxy.py` is |
+| `python3` | `Python tools OK` | Step 2, then step 5 |
+| Last `ls` | Both paths, no error | Step 7 |
+
+All good? [Start the simulator](../README.md#quick-start) from step 2 of the quick start.
 
 ## Run Gazebo on an NVIDIA card
 

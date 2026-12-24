@@ -43,7 +43,7 @@ cd ArduPilot_with_gazebo_SITL
 ./scripts/install_and_setup.sh
 ```
 
-The script shows its plan and asks before it starts.
+The script shows its plan and asks before it starts. If it fails, [this page](docs/install.md#if-the-script-fails) shows how to continue by hand.
 
 > [!IMPORTANT]
 > ArduPilot's own installer, which the script runs, removes the `modemmanager` (mobile modems) and `brltty` (braille displays) packages. See [what changes on your system](docs/install.md#what-changes-on-your-system).

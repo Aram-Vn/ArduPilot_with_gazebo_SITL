@@ -38,7 +38,7 @@ info() { printf '    %s\n' "$*"; }
 warn() { printf '\033[1;33mWARNING: %s\033[0m\n' "$*" >&2; }
 die()  { printf '\033[1;31mERROR: %s\033[0m\n' "$*" >&2; exit 1; }
 
-trap 'printf "\n\033[1;31mERROR: line %s failed: %s\033[0m\nFix the problem and run the script again; finished steps are reused.\n" "$LINENO" "$BASH_COMMAND" >&2' ERR
+trap 'printf "\n\033[1;31mERROR: line %s failed: %s\033[0m\nFix the problem and run the script again; finished steps are reused.\nTo continue by hand, see \"If the script fails\" in docs/install.md.\n" "$LINENO" "$BASH_COMMAND" >&2' ERR
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
