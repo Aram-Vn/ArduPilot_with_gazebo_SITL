@@ -95,11 +95,12 @@ That was your first flight. The guides take it from here.
 | | Guide | What you learn |
 |---|---|---|
 | 1 | [How it works](docs/how-it-works.md) | The parts of a drone system and the words you will meet |
-| 2 | [Run the simulator](https://aram-vn.github.io/ArduPilot_with_gazebo_SITL/copter/index.html) | Start, stop, reset, and what each part of the commands means |
+| 2 | [Run the copter](https://aram-vn.github.io/ArduPilot_with_gazebo_SITL/copter/index.html) | Start, stop, reset, and what each part of the commands means |
 | 3 | [Fly the copter](https://aram-vn.github.io/ArduPilot_with_gazebo_SITL/copter/flying.html) | First flight, moving by command and by stick, flight modes, missions, a safety fence, and what happens when GPS fails |
-| 4 | [Fly the plane](https://aram-vn.github.io/ArduPilot_with_gazebo_SITL/plane/index.html) | Takeoff, steering, automatic landing, and why a plane is not a copter |
+| 4 | [Run the plane](https://aram-vn.github.io/ArduPilot_with_gazebo_SITL/plane/index.html) | Start, stop and reset the plane |
+| 5 | [Fly the plane](https://aram-vn.github.io/ArduPilot_with_gazebo_SITL/plane/flying.html) | Takeoff, steering, automatic landing, and why a plane is not a copter |
 
-Guides 2 to 4 are web pages with screenshots from real simulator flights, diagrams, copy buttons and steps to tick off.
+Guides 2 to 5 are web pages with screenshots from real simulator flights, diagrams, copy buttons and steps to tick off.
 
 ## What is in this repository
 

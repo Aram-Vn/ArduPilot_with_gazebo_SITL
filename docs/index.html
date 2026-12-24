@@ -6,7 +6,7 @@
 <title>Simulator guides</title>
 <meta name="claude:search" content="Start page for illustrated guides to an ArduPilot SITL and Gazebo simulator: running it, flying a quadcopter, and flying a fixed-wing plane.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="guide.css?v=2">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -15,9 +15,15 @@
 <g id="side"><ellipse cx="-31" cy="-13" rx="19" ry="2.6" fill="#1b1e22" opacity=".55"/><ellipse cx="31" cy="-13" rx="19" ry="2.6" fill="#1b1e22" opacity=".55"/><path d="M-31-12v7M31-12v7" stroke="#1b1e22" stroke-width="4"/><path d="M-34-5Q0-9 34-5v4Q0 2-34-1z" fill="#2c2f34"/><path d="M-14-6Q0-17 14-6v8h-28z" fill="#3d434a"/><path d="M-11-7Q0-14 11-7" fill="none" stroke="#8c969e" stroke-width="1.6"/><path d="M-12 2-18 15M12 2 18 15M-24 15h12M12 15h12" stroke="#1b1e22" stroke-width="2.6" fill="none"/><circle cx="0" cy="5" r="3.6" fill="#ff5c1a"/></g>
 <g id="top"><path d="M-22-22 22 22M22-22-22 22" stroke="#2c2f34" stroke-width="6"/><g fill="#8c969e" fill-opacity=".45" stroke="#2c2f34" stroke-width="2"><circle cx="-22" cy="-22" r="14"/><circle cx="22" cy="-22" r="14"/><circle cx="-22" cy="22" r="14"/><circle cx="22" cy="22" r="14"/></g><rect x="-10" y="-13" width="20" height="26" rx="6" fill="#2c2f34"/><path d="M0-30 7-17H-7z" fill="#ff5c1a"/></g>
 </defs></svg>
-<header style="padding-bottom:36px"><div class="in"><div class="tabs"><a href="index.html" aria-current="page">All guides</a><a href="copter/index.html">Copter: run</a><a href="copter/flying.html">Copter: fly</a><a href="plane/index.html">Plane</a></div><h1>What do you want to fly?</h1><p class="lead">New to this? Start with the copter. It can hover while you think.</p></div></header>
-<section class="band"><div class="in"><div class="two"><div class="pick"><img src="copter/shot-hover.jpg" alt="The Iris copter hovering over the runway in Gazebo"><h2>Copter</h2><p>The Iris quadcopter. Hovers, goes where you tell it, lands where you like.</p><p><a class="next" href="copter/index.html">Run the simulator</a></p><p><a class="next" href="copter/flying.html">Fly the copter</a></p></div><div class="pick"><img src="plane/shot-map.jpg" alt="The plane circling on the Map"><h2>Plane</h2><p>The Zephyr flying wing. Fast, always moving, lands by itself.</p><p><a class="next" href="plane/index.html">Run and fly the plane</a></p></div></div></div></section>
+<header style="padding-bottom:36px"><div class="in"><div class="tabs"><a href="index.html" aria-current="page">All guides</a><a href="copter/index.html">Copter: run</a><a href="copter/flying.html">Copter: fly</a><a href="plane/index.html">Plane: run</a><a href="plane/flying.html">Plane: fly</a></div><h1>Learn to fly a simulated drone</h1><p class="lead">New here? Go through these five steps in order.</p></div></header>
+<section class="band"><div class="in"><ol class="route">
+<li><div><h2>Install the simulator</h2><p>One script sets up everything on Ubuntu. You only do this once.</p><p><a class="next" href="https://github.com/Aram-Vn/ArduPilot_with_gazebo_SITL#quick-start">Install instructions on GitHub</a></p></div></li>
+<li><div><h2>Run the copter</h2><p>Open two terminals and start the drone on its runway. Already installed? Begin here.</p><p><a class="go" href="copter/index.html">Run the copter</a></p></div></li>
+<li><div><h2>Fly the copter</h2><p>The easier one. It hovers while you think, goes where you tell it and lands where you like.</p><p><a class="next" href="copter/flying.html">Fly the copter</a></p></div><svg viewBox="247 344 370 208" role="img" aria-label="The Iris copter hovering over the runway in Gazebo"><image href="copter/shot-hover.jpg" width="862" height="680"/></svg></li>
+<li><div><h2>Run the plane</h2><p>Same idea, different folder. Stop the copter first.</p><p><a class="next" href="plane/index.html">Run the plane</a></p></div></li>
+<li><div><h2>Fly the plane</h2><p>The Zephyr flying wing. Fast, always moving, and it lands by itself.</p><p><a class="next" href="plane/flying.html">Fly the plane</a></p></div><svg viewBox="199 205 370 208" role="img" aria-label="The Zephyr flying wing above the runway in Gazebo"><image href="plane/shot-air.jpg" width="860" height="624"/></svg></li>
+</ol></div></section>
 <section class="band plane"><div class="in"><h2>One folder each</h2><table class="stack"><thead><tr><th>Aircraft</th><th>Start both terminals in</th></tr></thead><tbody><tr><td>Copter</td><td><code>~/Ardu_dev/flights</code></td></tr><tr><td>Plane</td><td><code>~/Ardu_dev/flights-plane</code></td></tr></tbody></table><p style="margin-top:14px">This keeps their settings and logs apart. Run only one aircraft at a time.</p></div></section>
-<script src="guide.js"></script>
+<script src="guide.js?v=2"></script>
 </body>
 </html>

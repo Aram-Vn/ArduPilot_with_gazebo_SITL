@@ -22,7 +22,8 @@
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'clear'; b.textContent = 'Clear ticks';
     b.onclick = () => { for (const c of document.querySelectorAll('.done input')) { c.checked = false; c.onchange(); } };
-    list.after(b);
+    const onward = list.nextElementSibling;
+    if (onward?.matches('.onward')) onward.append(b); else list.after(b);
   }
 
   // Click a screenshot to enlarge it.

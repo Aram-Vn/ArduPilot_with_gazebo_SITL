@@ -71,7 +71,20 @@ dialog .scroll{overflow:auto;max-height:calc(94vh - 60px)}dialog svg{min-width:7
 .cheat p{margin:0 0 4px;font-size:16px}
 .clear{min-height:44px;padding:0 16px;border:1px solid var(--rule);background:none;color:inherit;font:600 15px Overpass,sans-serif;cursor:pointer}
 .tabs{flex-wrap:wrap}
-.pick img{aspect-ratio:16/10;object-fit:cover;margin-bottom:18px}
 /* Header drawings: a phone version with larger labels replaces the wide one. */
 .narrow{display:none}
 @media(max-width:700px){.wide{display:none}.narrow{display:block}}
+header svg.fit{width:100%;max-width:1120px;margin:20px auto -1px}
+/* The one main way on. Use .next for other links. */
+.go{display:inline-block;padding:12px 22px;background:var(--ink);color:var(--bg);font-weight:800;text-decoration:none}
+.go:hover{text-decoration:underline;text-underline-offset:4px}
+.onward{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:24px 0 0;max-width:none}
+.clear{border:0;padding:0;color:var(--soft);text-decoration:underline;text-underline-offset:4px}
+/* Numbered way through the guides on the start page. */
+.route{list-style:none;margin:0;padding:0;counter-reset:route}
+.route>li{counter-increment:route;display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px 16px;padding:30px 0;border-top:1px solid var(--rule)}
+.route>li:first-child{border:0;padding-top:0}
+.route>li::before{content:counter(route);font-size:clamp(26px,3.4vw,36px);line-height:1.1;font-weight:800;color:var(--soft)}
+.route p:last-child{margin:0}
+.route svg{grid-column:2;border:1px solid var(--rule)}
+@media(min-width:820px){.route>li{grid-template-columns:44px minmax(0,1fr) minmax(0,440px)}.route svg{grid-column:3}}
