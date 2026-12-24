@@ -123,3 +123,7 @@ Everything was built and flown on Ubuntu 24.04 with Gazebo Sim 8.16, ArduPilot 4
 
 This repository is a guide to other people's excellent work: [ArduPilot](https://ardupilot.org), [ardupilot_gazebo](https://github.com/ArduPilot/ardupilot_gazebo), [Gazebo](https://gazebosim.org) and [MAVProxy](https://ardupilot.org/mavproxy/). It is not an official project of any of them. The map pictures in the guides are MAVProxy screenshots showing Microsoft satellite imagery.
 # ArduPilot_with_gazebo_SITL
+
+## License
+
+The scripts, guides and sample mission are under the [MIT License](LICENSE). It does not cover the satellite imagery in the map screenshots, or ArduPilot, Gazebo and the other software the script downloads. Those keep their own terms.
