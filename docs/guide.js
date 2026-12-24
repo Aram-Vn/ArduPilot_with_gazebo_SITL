@@ -20,8 +20,13 @@
   const list = [...document.querySelectorAll('.walk')].pop();
   if (list) {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'clear'; b.textContent = 'Clear ticks';
-    b.onclick = () => { for (const c of document.querySelectorAll('.done input')) { c.checked = false; c.onchange(); } };
+    b.type = 'button'; b.className = 'clear'; b.textContent = 'Untick all steps';
+    const boxes = [...document.querySelectorAll('.done input')];
+    // Only offered when there is something to untick.
+    const show = () => { b.hidden = !boxes.some(c => c.checked); };
+    b.onclick = () => { for (const c of boxes) { c.checked = false; c.onchange(); } (b.parentNode.querySelector('.go') || boxes[0]).focus(); show(); };
+    for (const c of boxes) c.addEventListener('change', show);
+    show();
     const onward = list.nextElementSibling;
     if (onward?.matches('.onward')) onward.append(b); else list.after(b);
   }

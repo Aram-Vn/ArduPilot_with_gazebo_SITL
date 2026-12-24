@@ -1,4 +1,4 @@
-:root{color-scheme:light dark;--bg:light-dark(#fff,#15181b);--ink:light-dark(#1b1e22,#eef1f2);--soft:light-dark(#50565d,#b3bbc1);--sky:light-dark(#4db5e6,#0f4461);--skyink:light-dark(#0d2230,#f2fafe);--road:#2c2f34;--mark:#f4f4f0;--hot:#ff5c1a;--hotink:light-dark(#b83800,#ff8a57);--plane:light-dark(#eeeeea,#22262a);--rule:light-dark(#cfd0cb,#3c4248);--grass:light-dark(#6fa04c,#2f4a2a)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15181b);--ink:light-dark(#1b1e22,#eef1f2);--soft:light-dark(#50565d,#b3bbc1);--sky:light-dark(#34424d,#1f2b34);--skyink:#f2fafe;--road:#2c2f34;--mark:#f4f4f0;--pin:#35d6ff;--craft:#2c2f34;--hot:light-dark(#00708f,#35d6ff);--plane:light-dark(#eeeeea,#22262a);--rule:light-dark(#cfd0cb,#3c4248);--grass:light-dark(#6fa04c,#2f4a2a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px}
@@ -40,10 +40,10 @@ text{font-family:Overpass,"Segoe UI",sans-serif;font-weight:600}
 .mono{font-family:"Overpass Mono",Consolas,monospace;font-weight:500}
 @media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--rule)}.stack td{border:0;padding:2px 0}}
 .next{color:inherit;font-weight:800;text-underline-offset:4px}
-header svg{margin-bottom:-1px}
+header svg{margin-bottom:-1px;--craft:#d5dce1}
 @media(min-width:601px){td:first-child code{white-space:nowrap}}
 .lead{font-size:19px}
-.in{max-width:1440px}
+.in{max-width:1720px}
 header{padding-top:28px}
 .cmd pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .walk{list-style:none;margin:20px 0 0;padding:0}
@@ -52,7 +52,7 @@ header{padding-top:28px}
 .walk .cmd{margin:4px 0 14px}.walk p{margin-bottom:10px}
 .done{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;margin-bottom:6px}
 .done h3{margin:0;font-size:21px}
-.done input{flex:none;width:26px;height:26px;margin:0;accent-color:#c43f00}
+.done input{flex:none;width:26px;height:26px;margin:0;accent-color:var(--hot)}
 .walk>li:has(input:checked) h3{color:var(--soft);text-decoration:line-through}
 .shot button{display:block;width:100%;padding:0;border:1px solid var(--rule);background:#111418;cursor:zoom-in}
 dialog{width:min(1280px,96vw);max-width:none;max-height:94vh;padding:0;border:0;background:var(--road);color:#f4f4f0}
@@ -103,10 +103,11 @@ header svg.fit{width:100%;max-width:1120px;margin:20px auto -1px}
 .toc a:hover{text-decoration:underline}
 .toc a[aria-current]{background:var(--road);color:#f4f4f0}
 @media(min-width:1000px){
-.page{display:grid;grid-template-columns:clamp(204px,17vw,260px) minmax(0,1fr);gap:0 clamp(40px,4vw,64px);padding:0 max(5vw,calc((100% - 1440px)/2))}
+.page{display:grid;grid-template-columns:clamp(204px,17vw,260px) minmax(0,1fr);gap:0 clamp(40px,4vw,64px);padding:0 max(5vw,calc((100% - 1720px)/2))}
 .page .band{padding-inline:0;background:none}
 .page .band+.band{border-top:1px solid var(--rule)}
-.toc{align-self:start;max-height:100vh;overflow:auto;padding:clamp(32px,5vw,60px) 0 24px;background:none;border:0}
+/* The words line up with the page title; the marker bar sticks out by its own padding. */
+.toc{align-self:start;margin-left:-12px;max-height:100vh;overflow:auto;padding:clamp(32px,5vw,60px) 0 24px;background:none;border:0}
 .page .walk>li{gap:18px 32px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .toc[open] summary{display:none}
 .toc nav{position:static;display:block;max-height:none;padding:0;background:none;border:0}
@@ -121,8 +122,17 @@ td:nth-child(3):last-child code,.two td:nth-child(3){white-space:nowrap}
 .go[href^="http"]::after{content:" \2197";content:" \2197" / ""}
 /* Wide screens: the run pages put the title beside the drawing. */
 @media(min-width:1400px){
-header:has(.fit){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1020px);gap:0 48px;padding-inline:max(5vw,calc((100% - 1440px)/2))}
+header:has(.fit){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(62vw,1200px));gap:0 48px;padding-inline:max(5vw,calc((100% - 1720px)/2))}
 header:has(.fit) .in{margin:0;align-self:center}
-header svg.fit{margin:0 0 -1px}
-.route>li{grid-template-columns:44px minmax(0,1fr) 400px}
+header svg.fit{margin:0 0 -1px;max-width:1200px;justify-self:end}
+.route>li{grid-template-columns:44px minmax(0,1fr) clamp(400px,28vw,540px)}
+}
+/* Large screens: bigger text, to match the wider page. */
+@media(min-width:1600px){
+body{font-size:19px}
+h1{font-size:60px}h2{font-size:42px}h3{font-size:22px}
+.lead{font-size:22px}
+.done h3{font-size:24px}
+.cmd pre{font-size:17px}
+figcaption,th,.toc p{font-size:17px}
 }
