@@ -6,7 +6,7 @@
 <title>Run the plane</title>
 <meta name="claude:search" content="How to start, stop and reset the Zephyr fixed-wing plane in ArduPlane SITL with Gazebo. Screenshots with arrows, tickable steps, copyable commands and fixes.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="../guide.css?v=3">
+<link rel="stylesheet" href="../guide.css?v=4">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -49,9 +49,10 @@ sim_vehicle.py -v ArduPlane -f gazebo-zephyr --model JSON --map --console</pre><
 <li><h3>Fly again, or restart after a crash</h3><p>Stop both, then start both again. The plane stands on its tail again and your settings are kept.</p></li>
 </ol><ol class="steps">
 <li><h3>Reset every setting</h3><p>Stop ArduPlane and start it once with <code>-w</code>:</p><div class="cmd"><pre>sim_vehicle.py -w -v ArduPlane -f gazebo-zephyr --model JSON --map --console</pre></div></li>
-</ol></div></div></section>
+</ol></div><p class="onward"><a class="go" href="flying.html">Next: fly the plane</a></p>
+</div></section>
 </main></div>
 <footer class="band"><div class="in"><p>The start commands were run and flown on ArduPlane 4.8.0-dev with the Zephyr in Gazebo. Resetting with <code>-w</code> has not been tried with the plane. Screenshots are from real flights on this computer, run as a separate copy.</p></div></footer>
-<script src="../guide.js?v=3"></script>
+<script src="../guide.js?v=4"></script>
 </body>
 </html>

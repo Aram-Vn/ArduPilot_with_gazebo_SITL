@@ -6,7 +6,7 @@
 <title>Run the copter</title>
 <meta name="claude:search" content="How to start, stop, restart and reset an ArduPilot drone simulator with Gazebo on Ubuntu. Screenshots with arrows show what to type and what should appear, with tickable steps, copyable commands, file locations and fixes. Links to a second page, an illustrated flying guide. Also a SITL run guide.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="../guide.css?v=3">
+<link rel="stylesheet" href="../guide.css?v=4">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -104,9 +104,10 @@ sim_vehicle.py -v ArduCopter -f gazebo-iris --model JSON --map --console</pre></
 ./waf copter</pre></div></div>
 <div><h3>Gazebo plugin</h3><p>Only needed if you edit or update <code>ardupilot_gazebo</code>:</p><div class="cmd"><pre>cmake --build ~/Ardu_dev/ardupilot_gazebo/build -j4</pre></div></div></div>
 <div class="warn"><p><b>System updates:</b> use <code>sudo apt full-upgrade</code>, not <code>apt upgrade</code>. The plain version installed a new kernel without its NVIDIA driver before. Read the list of packages to be removed before you agree.</p></div>
+<p class="onward"><a class="go" href="flying.html">Next: fly the copter</a></p>
 </div></section>
 </main></div>
 <footer class="band"><div class="in"><p>The start commands were run and flown on an Ubuntu 24.04 laptop with Gazebo Harmonic 8.16 and ArduCopter 4.8.0-dev. The items under "Other ways to run it" come from the program's own options and were not each tried.</p></div></footer>
-<script src="../guide.js?v=3"></script>
+<script src="../guide.js?v=4"></script>
 </body>
 </html>

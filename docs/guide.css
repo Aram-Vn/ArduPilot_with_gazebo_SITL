@@ -29,6 +29,7 @@ ol.steps p{margin:0}
 ol.steps .cmd{margin:6px 0 8px}
 .warn{border:2px solid var(--hot);padding:14px 18px;margin:18px 0 0}
 .warn p{margin:0}
+.warn{max-width:760px}
 table{border-collapse:collapse;width:100%}
 th,td{text-align:start;padding:10px 14px 10px 0;border-top:1px solid var(--rule);vertical-align:top}
 th{border:0;font-size:15px;color:var(--soft);font-weight:600}
@@ -42,7 +43,7 @@ text{font-family:Overpass,"Segoe UI",sans-serif;font-weight:600}
 header svg{margin-bottom:-1px}
 @media(min-width:601px){td:first-child code{white-space:nowrap}}
 .lead{font-size:19px}
-.in{max-width:1120px}
+.in{max-width:1440px}
 header{padding-top:28px}
 .cmd pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .walk{list-style:none;margin:20px 0 0;padding:0}
@@ -102,7 +103,7 @@ header svg.fit{width:100%;max-width:1120px;margin:20px auto -1px}
 .toc a:hover{text-decoration:underline}
 .toc a[aria-current]{background:var(--road);color:#f4f4f0}
 @media(min-width:1000px){
-.page{display:grid;grid-template-columns:204px minmax(0,1fr);gap:0 40px;padding:0 max(5vw,calc((100% - 1120px)/2))}
+.page{display:grid;grid-template-columns:clamp(204px,17vw,260px) minmax(0,1fr);gap:0 clamp(40px,4vw,64px);padding:0 max(5vw,calc((100% - 1440px)/2))}
 .page .band{padding-inline:0;background:none}
 .page .band+.band{border-top:1px solid var(--rule)}
 .toc{align-self:start;max-height:100vh;overflow:auto;padding:clamp(32px,5vw,60px) 0 24px;background:none;border:0}
@@ -116,3 +117,12 @@ td:nth-child(3):last-child code,.two td:nth-child(3){white-space:nowrap}
 /* One drawing per stick, so the labels stay readable on a phone. */
 .sticks{display:grid;gap:20px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .sticks figcaption{margin:0 0 8px;font-size:19px;font-weight:800;color:inherit}
+/* Links that leave the guides. */
+.go[href^="http"]::after{content:" \2197";content:" \2197" / ""}
+/* Wide screens: the run pages put the title beside the drawing. */
+@media(min-width:1400px){
+header:has(.fit){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1020px);gap:0 48px;padding-inline:max(5vw,calc((100% - 1440px)/2))}
+header:has(.fit) .in{margin:0;align-self:center}
+header svg.fit{margin:0 0 -1px}
+.route>li{grid-template-columns:44px minmax(0,1fr) 400px}
+}
