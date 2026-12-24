@@ -16,7 +16,7 @@
 <g id="top"><path d="M-22-22 22 22M22-22-22 22" stroke="#2c2f34" stroke-width="6"/><g fill="#8c969e" fill-opacity=".45" stroke="#2c2f34" stroke-width="2"><circle cx="-22" cy="-22" r="14"/><circle cx="22" cy="-22" r="14"/><circle cx="-22" cy="22" r="14"/><circle cx="22" cy="22" r="14"/></g><rect x="-10" y="-13" width="20" height="26" rx="6" fill="#2c2f34"/><path d="M0-30 7-17H-7z" fill="#ff5c1a"/></g>
 </defs></svg>
 <header><div class="in"><div class="tabs"><a href="../index.html">All guides</a><a href="../copter/index.html" aria-current="page">Copter: run</a><a href="../copter/flying.html">Copter: fly</a><a href="../plane/index.html">Plane</a></div><h1>Run the drone simulator</h1><p class="lead">Two terminals, two commands. Start Gazebo first, then ArduPilot.</p></div>
-<svg viewBox="0 0 1200 400" role="img" aria-label="How it connects: Gazebo simulates the drone and sends sensor data to ArduPilot, which sends motor commands back. MAVProxy passes your commands to ArduPilot and shows the Console and Map.">
+<svg class="wide" viewBox="0 0 1200 400" role="img" aria-label="How it connects: Gazebo simulates the drone and sends sensor data to ArduPilot, which sends motor commands back. MAVProxy passes your commands to ArduPilot and shows the Console and Map.">
 <rect y="318" width="1200" height="82" fill="var(--road)"/>
 <g stroke="#1b1e22" stroke-width="3"><rect x="40" y="50" width="310" height="218" fill="#fff"/><rect x="480" y="50" width="250" height="218" fill="#fff"/><rect x="880" y="50" width="280" height="218" fill="#fff"/></g>
 <g fill="#1b1e22"><g font-size="24"><text x="60" y="88">Gazebo</text><text x="500" y="88">ArduPilot</text><text x="900" y="88">MAVProxy</text></g><g font-size="17"><text x="60" y="114">the world and physics</text><text x="500" y="114">the autopilot</text><text x="900" y="114">your prompt, Console, Map</text></g></g>
@@ -27,6 +27,16 @@
 <g fill="var(--skyink)" font-size="17" text-anchor="middle"><text x="414" y="120">sensors</text><text x="416" y="234">motors</text><text x="806" y="120">commands</text><text x="804" y="234">telemetry</text></g>
 <path d="M40 292H350M480 292H1160" stroke="var(--skyink)" stroke-width="4"/>
 <g fill="#f4f4f0" font-size="19" stroke="var(--road)" stroke-width="9" paint-order="stroke"><text x="40" y="366">Terminal 1</text><text x="480" y="366">Terminal 2</text></g>
+</svg>
+<svg class="narrow" viewBox="0 0 400 410" role="img" aria-label="How it connects: Gazebo simulates the drone and sends sensor data to ArduPilot, which sends motor commands back. MAVProxy passes your commands to ArduPilot and shows the Console and Map.">
+<rect x="16" y="6" width="368" height="92" fill="#fff" stroke="#1b1e22" stroke-width="2"/><g fill="#1b1e22"><text x="30" y="34" font-size="20">Gazebo</text><text x="30" y="56" font-size="15">the world and physics</text><text x="30" y="82" font-size="15" fill="#b83800">Terminal 1</text></g>
+<rect x="16" y="154" width="368" height="92" fill="#fff" stroke="#1b1e22" stroke-width="2"/><g fill="#1b1e22"><text x="30" y="182" font-size="20">ArduPilot</text><text x="30" y="204" font-size="15">the autopilot</text><text x="30" y="230" font-size="15" fill="#b83800">Terminal 2</text></g>
+<rect x="16" y="302" width="368" height="92" fill="#fff" stroke="#1b1e22" stroke-width="2"/><g fill="#1b1e22"><text x="30" y="330" font-size="20">MAVProxy</text><text x="30" y="352" font-size="15">prompt, Console, Map</text><text x="30" y="378" font-size="15" fill="#b83800">Terminal 2</text></g>
+<path d="M230 72H383V97H230z" fill="#2c2f34"/><path d="M242 85H376" stroke="#f4f4f0" stroke-width="3" stroke-dasharray="16 10"/><use href="#side" transform="translate(306 58)"/>
+<g transform="translate(306 200) scale(.62)"><rect x="-52" y="-44" width="104" height="88" rx="8" fill="#2c2f34"/><path d="M-40-52v8M-20-52v8M0-52v8M20-52v8M40-52v8M-40 44v8M-20 44v8M0 44v8M20 44v8M40 44v8" stroke="#8c969e" stroke-width="7"/><path d="M0-24 18 16H-18z" fill="#ff5c1a"/></g>
+<rect x="230" y="318" width="142" height="60" fill="#2c2f34"/><g fill="#f4f4f0" font-size="15"><text class="mono" x="242" y="342">GUIDED&gt;</text><text class="mono" x="242" y="364">takeoff 10</text></g>
+<g stroke="#ff5c1a" stroke-width="3" fill="none"><path d="M176 250V294" marker-end="url(#ah)"/><path d="M176 102V146" marker-end="url(#ah)"/><path d="M224 150V106" marker-end="url(#ah)"/><path d="M224 298V254" marker-end="url(#ah)"/></g>
+<g fill="var(--skyink)" font-size="16"><text x="162" y="131" text-anchor="end">sensors</text><text x="238" y="131">motors</text><text x="162" y="279" text-anchor="end">telemetry</text><text x="238" y="279">commands</text></g>
 </svg>
 </header>
 <nav aria-label="On this page"><a href="#start">Start</a><a href="#stop">Stop and reset</a><a href="#options">Options</a><a href="#files">Where things are</a><a href="#update">Rebuild</a><a href="#fix">When it will not start</a></nav>

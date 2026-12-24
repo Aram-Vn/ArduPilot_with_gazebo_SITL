@@ -72,3 +72,6 @@ dialog .scroll{overflow:auto;max-height:calc(94vh - 60px)}dialog svg{min-width:7
 .clear{min-height:44px;padding:0 16px;border:1px solid var(--rule);background:none;color:inherit;font:600 15px Overpass,sans-serif;cursor:pointer}
 .tabs{flex-wrap:wrap}
 .pick img{aspect-ratio:16/10;object-fit:cover;margin-bottom:18px}
+/* Header drawings: a phone version with larger labels replaces the wide one. */
+.narrow{display:none}
+@media(max-width:700px){.wide{display:none}.narrow{display:block}}
